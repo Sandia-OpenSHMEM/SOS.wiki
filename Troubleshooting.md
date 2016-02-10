@@ -1,0 +1,13 @@
+Below are some helpful tips to commonly encountered problems.
+
+### I think I found a bug!
+
+Great!  Please file a report through the issues page.  Full output and a test case that reproduces it will help us to diagnose and correct the error.
+
+### I'm seeing a failure in the global_exit test case.
+
+SOS implements the ```shmem_global_exit()``` routine using the process manager's ```PMI_abort()``` functionality.  In older versions of Hydra, this was not implemented properly.  Please update to Hydra 3.2 or newer.
+
+### OFI is not selecting the right provider.
+
+The ```SMA_OFI_USE_PROVIDER``` environment variable can be used to request a specific provider from libfabric, e.g. ```SMA_OFI_USE_PROVIDER=sockets```.
