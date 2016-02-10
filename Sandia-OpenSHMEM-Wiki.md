@@ -1,5 +1,3 @@
-# Sandia OpenSHMEM Wiki
-
 This wiki contains documentation for users of Sandia OpenSHMEM (SOS).  It's a work in progress, so please bear with us!
 
 ## OpenFabrics Interface (OFI) Build Instructions
