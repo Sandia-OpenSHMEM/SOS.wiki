@@ -6,7 +6,7 @@ Great!  Please file a report through the issues page.  Full output and a test ca
 
 ### Which settings will get the best performance?
 
-For performance builds, we recommend disabling error checking ```--disable-error-checking``` and enabling remote virtual addressing ```--enable-remote-virtual-addressing```.
+For performance builds, we recommend disabling error checking ```--disable-error-checking``` and enabling remote virtual addressing ```--enable-remote-virtual-addressing```.  A high-performance OFI provider is also required.
 
 ### I'm seeing a failure in the global_exit test case.
 
