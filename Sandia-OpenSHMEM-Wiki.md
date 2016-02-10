@@ -40,3 +40,13 @@ $ export PATH=$HOME/sos/bin:$PATH
 ```
 
 The SOS test suite can be compiled and run by running ```$ make check```.  The ```NPROCS``` and ```TEST_RUNNER``` make variables can be used to change the number of processes used and the launcher command, respectively.
+
+### Compiling and running OpenSHMEM programs
+
+The SOS build and Hydra process manager should be added to your path.  If you used the build instructions posted here, this is done by running the following command:
+
+```
+$ export PATH=$HOME/sos/bin:$PATH
+```
+
+Once SOS is in your path, you can use the compiler wrapper ```oshcc``` to compile your application and the launcher wrapper ```oshrun``` to run it.
