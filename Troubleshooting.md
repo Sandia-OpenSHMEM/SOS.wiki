@@ -24,7 +24,7 @@ Unfortunately, this is a known issue.  For sockets builds, we recommend using OF
 
 For performance builds, we recommend disabling error checking ```--disable-error-checking``` and enabling remote virtual addressing ```--enable-remote-virtual-addressing```.  A high-performance OFI provider or Portals 4 build is also required.
 
-## I'm seeing a lot of noise in my performance numbers.
+### I'm seeing a lot of noise in my performance numbers.
 
 Portals 4 and some of the OFI builds utilize communication threads.  It is helpful to bind the SHMEM PEs and companion threads to a set of cores, using the --bind-to option from Hydra.  For example, the ```oshrun --bind-to core:2 ...``` assigns two cores to each PE.  For more details on binding options, run ```oshrun --bind-to -h```.
 
