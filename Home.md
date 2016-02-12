@@ -1,1 +1,1 @@
-This wiki contains documentation for users of Sandia OpenSHMEM (SOS).  It's a work in progress, so please bear with us!
+Sandia OpenSHMEM (or SOS, for short) is an implementation of the [OpenSHMEM specification](http://openshmem.org).  For most users, we recommend following the [[OFI Build Instructions]].
