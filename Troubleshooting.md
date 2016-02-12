@@ -19,3 +19,9 @@ The ```SMA_OFI_USE_PROVIDER``` environment variable can be used to request a spe
 ### I'm seeing several failures in the test suite when using the sockets build of Portals 4.
 
 Unfortunately, this is a known issue.  For sockets builds, we recommend using OFI.
+
+## I'm seeing a lot of noise in my performance numbers.
+
+Portals 4 and some of the OFI builds utilize communication threads.  It is helpful to bind the SHMEM PEs and companion threads to a set of cores, using the --bind-to option from Hydra.  For example, the ```oshrun --bind-to core:2 ...``` assigns two cores to each PE.  For more details on binding options, run ```oshrun --bind-to -h```.
+
+Additional noise can come from bounce buffering in the SOS runtime system.  This can be disabled with the following environment variable setting, ```SMA_BOUNCE_SIZE=0```.
