@@ -1,12 +1,10 @@
 Below are some helpful tips to commonly encountered problems.
 
+# Bugs and Other Issues
+
 ### I think I found a bug!
 
 Great!  Please file a report through the issues page.  Full output and a test case that reproduces it will help us to diagnose and correct the error.
-
-### Which settings will get the best performance?
-
-For performance builds, we recommend disabling error checking ```--disable-error-checking``` and enabling remote virtual addressing ```--enable-remote-virtual-addressing```.  A high-performance OFI provider or Portals 4 build is also required.
 
 ### I'm seeing a failure in the global_exit test case.
 
@@ -19,6 +17,12 @@ The ```SMA_OFI_USE_PROVIDER``` environment variable can be used to request a spe
 ### I'm seeing several failures in the test suite when using the sockets build of Portals 4.
 
 Unfortunately, this is a known issue.  For sockets builds, we recommend using OFI.
+
+# Performance-Related Troubleshooting
+
+### Which settings will get the best performance?
+
+For performance builds, we recommend disabling error checking ```--disable-error-checking``` and enabling remote virtual addressing ```--enable-remote-virtual-addressing```.  A high-performance OFI provider or Portals 4 build is also required.
 
 ## I'm seeing a lot of noise in my performance numbers.
 
