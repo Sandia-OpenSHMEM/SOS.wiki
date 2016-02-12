@@ -1,6 +1,6 @@
 Below are some helpful tips to commonly encountered problems.
 
-# Bugs and Other Issues
+# Bugs and Other Gotchas
 
 ### I think I found a bug!
 
@@ -18,9 +18,9 @@ The ```SMA_OFI_USE_PROVIDER``` environment variable can be used to request a spe
 
 Unfortunately, this is a known issue.  For sockets builds, we recommend using OFI.
 
-# Performance-Related Troubleshooting
+# Performance Troubleshooting
 
-### Which settings will get the best performance?
+### Which combination of settings will get the best performance?
 
 For performance builds, we recommend disabling error checking ```--disable-error-checking``` and enabling remote virtual addressing ```--enable-remote-virtual-addressing```.  A high-performance OFI provider or Portals 4 build is also required.
 
