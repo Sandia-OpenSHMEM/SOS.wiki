@@ -2,29 +2,29 @@ Below are some helpful tips to commonly encountered problems.
 
 # Bugs and Other Gotchas
 
-### I think I found a bug!
+**I think I found a bug!**
 
-Great!  Please file a report through the issues page.  Full output and a test case that reproduces it will help us to diagnose and correct the error.
+Great!  Please check the issues page to see if has already been reported.  If not, file a new issue.  Full output, build settings, and a test case that reproduces it will help us to diagnose and correct the error.
 
-### I'm seeing a failure in the global_exit test case.
+**I'm seeing a failure in the global_exit test case.**
 
 SOS implements the ```shmem_global_exit()``` routine using the process manager's ```PMI_abort()``` functionality.  In older versions of Hydra, this was not implemented properly.  Please update to Hydra 3.2 or newer.
 
-### OFI is not selecting the right provider.
+**OFI is not selecting the right provider.**
 
 The ```SMA_OFI_USE_PROVIDER``` environment variable can be used to request a specific provider from libfabric, e.g. ```SMA_OFI_USE_PROVIDER=sockets```.
 
-### I'm seeing several failures in the test suite when using the sockets build of Portals 4.
+**I'm seeing several failures in the test suite when using the sockets build of Portals 4.**
 
 Unfortunately, this is a known issue.  For sockets builds, we recommend using OFI.
 
 # Performance Troubleshooting
 
-### Which combination of settings will get the best performance?
+**Which combination of settings will get the best performance?**
 
 For performance builds, we recommend disabling error checking ```--disable-error-checking``` and enabling remote virtual addressing ```--enable-remote-virtual-addressing```.  A high-performance OFI provider or Portals 4 build is also required.
 
-### I'm seeing a lot of noise in my performance numbers.
+**I'm seeing a lot of noise in my performance numbers.**
 
 Portals 4 and some of the OFI builds utilize communication threads.  It is helpful to bind the SHMEM PEs and companion threads to a set of cores, using the --bind-to option from Hydra.  For example, the ```oshrun --bind-to core:2 ...``` assigns two cores to each PE.  For more details on binding options, run ```oshrun --bind-to -h```.
 
