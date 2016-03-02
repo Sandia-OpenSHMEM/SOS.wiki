@@ -18,6 +18,10 @@ The ```SMA_OFI_USE_PROVIDER``` environment variable can be used to request a spe
 
 Unfortunately, this is a known issue.  For sockets builds, we recommend using OFI.
 
+**The ```oshrun``` wrapper is not choosing the right launcher.**
+
+Set the ```OSHRUN_LAUNCHER``` environment variable to the correct launcher.
+
 # Performance Troubleshooting
 
 **Which combination of settings will get the best performance?**
