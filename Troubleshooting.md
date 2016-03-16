@@ -22,6 +22,12 @@ Unfortunately, this is a known issue.  For sockets builds, we recommend using OF
 
 Set the ```OSHRUN_LAUNCHER``` environment variable to the correct launcher.
 
+# Troubleshooting the Portals Build
+
+**I got the following error message: ```ptl_mr.c:456: mr_lookup: Assertion `res == ((void *)0)' failed.```**
+
+This is caused by a variation in the IB Verbs implementation.  Add ```--enable-zero-mrs``` to your Portals 4 configuration to correct for it.
+
 # Performance Troubleshooting
 
 **Which combination of settings will get the best performance?**
