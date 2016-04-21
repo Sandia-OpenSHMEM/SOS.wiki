@@ -53,7 +53,7 @@ First, ensure that Hydra is in your path by running:
 $ export PATH=$HOME/sos/bin:$PATH
 ```
 
-The SOS test suite can be compiled and run by running ```$ make check```.  The ```NPROCS``` and ```TEST_RUNNER``` make variables can be used to change the number of processes used and the launcher command, respectively.
+The SOS test suite can be compiled and run by running ```$ make check```.  The ```NPROCS``` and ```TEST_RUNNER``` make variables can be used to change the number of processes used and the launcher command, respectively.  The tests can be built without running them using the command ```$ make check TESTS=```.
 
 ### Compiling and running OpenSHMEM programs
 
