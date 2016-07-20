@@ -1,0 +1,60 @@
+The OFI build is the easiest and most portable way to build SOS for Cray XC systems.  The following dependencies are required:
+
+ * [OFI libfabric](https://github.com/ofiwg/libfabric)
+
+### Building and installing libfabric
+
+Follow the directions (esp. for NERSC cori/edison systems) at [OFI libfabric-cray](https://github.com/ofi-cray/libfabric-cray/wiki/GNI-provider-building-it)
+for building libfabric with the GNI provider activated.
+
+### Building Sandia OpenSHMEM to use the libfabric GNI provider
+
+A particular set of configure options are required for SOS to use the libfabric GNI provider (and to pick up Cray XPMEM):
+
+```
+$ ./autogen.sh
+$ ./configure --prefix=$HOME/sos --with-ofi=libfabric_install_dir --disable-fortran --disable-mr-scalable --with-pmi=/opt/cray/pmi/default --enable-hard-polling --with-xpmem=/opt/cray/xpmem/default
+$ make
+$ make install
+```
+
+Note if your Cray XC system is running SLURM, you may be able to substitute ```--with-pmi=/opt/slurm/default``` if you wish to use the SLURM PMI for out-of-band PMI based data exchange required at startup of a job.  Unfortunately, at some sites, in particular the NERSC cori system, this package has been removed.
+
+### Testing the build
+
+To test your build on a Cray XC system using SLURM, use the following ```$ make check``` command line:
+
+```
+make check TEST_RUNNER="TEST_RUNNER="srun -n 2 --exclusive"
+```
+If you Cray XC system is using aprun, use
+```
+make check TEST_RUNNER="TEST_RUNNER="aprun -n 2"
+```
+
+### Compiling and running OpenSHMEM programs
+
+The SOS build should be added to your path.  If you used the build instructions posted here, this is done by running the following command:
+
+```
+$ export PATH=$HOME/sos/bin:$PATH
+```
+
+Once SOS is in your path, you can use the compiler wrapper ```oshcc``` to compile your application and the launcher wrapper ```oshrun``` to run it.
+
+There is a gotcha if you had to use the Cray PMI, i.e. you used ```--with-pmi=/opt/cray/pmi/default``` when building SOS, you have to set the following 
+environment variable in your ```.bashrc``` file or equivalent for your favorite shell:
+
+```
+export PMI_MAX_KVS_ENTRIES=1000000
+```
+
+Note if you are running really large jobs (> 1024 nodes), you may need to set ```PMI_MAX_KVS_ENTRIES``` higher.
+
+
+Regardless of which PMI you used when configuring SOS, as of this writing, you will need to add the following to your ```.bashrc``` file or equivalent
+for your favorite shell:
+
+```
+export SMA_OFI_ATOMIC_CHECKS_WARN=1
+```
