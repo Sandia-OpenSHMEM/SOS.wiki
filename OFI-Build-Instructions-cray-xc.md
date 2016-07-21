@@ -18,6 +18,19 @@ $ make
 $ make install
 ```
 
+If you get an error like this when the libsma is being linked:
+
+```
+CC       runtime-pmi2.lo
+CCLD     libsma.la
+ld: cannot find -lalpsutil
+ld: cannot find -lalpslli
+ld: cannot find -lugni
+Makefile:577: recipe for target 'libsma.la' failed
+make[2]: *** [libsma.la] Error 1
+```
+this likely means that your libfabric needs to be rebuilt.  This can happen after an OS upgrade on the system.  Cray software installed in /opt/cray/... is sometimes de-installed during such upgrades, resulting in the libfabric.la file having out-of-date linking information for libtool.
+
 Note if your Cray XC system is running SLURM, you may be able to substitute 
 
 ```
