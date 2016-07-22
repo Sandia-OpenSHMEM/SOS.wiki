@@ -44,11 +44,11 @@ if you wish to use the SLURM PMI for out-of-band PMI based data exchange require
 To test your build on a Cray XC system using SLURM, use the following ```$ make check``` command line:
 
 ```
-make check TEST_RUNNER="TEST_RUNNER="srun -n 2 --exclusive"
+make check TEST_RUNNER="srun -n 2 --exclusive"
 ```
 If you Cray XC system is using aprun, use
 ```
-make check TEST_RUNNER="TEST_RUNNER="aprun -n 2"
+make check TEST_RUNNER="aprun -n 2"
 ```
 
 ### Compiling and running OpenSHMEM programs
