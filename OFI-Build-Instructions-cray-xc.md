@@ -13,11 +13,14 @@ A particular set of configure options are required for SOS to use the libfabric 
 
 ```
 $ ./autogen.sh
-$ ./configure --prefix=$HOME/sos --with-ofi=libfabric_install_dir --disable-fortran --disable-mr-scalable --with-pmi=/opt/cray/pmi/default --enable-hard-polling --with-xpmem=/opt/cray/xpmem/default
+$ ./configure --prefix=$HOME/sos --with-ofi=libfabric_install_dir --disable-fortran --disable-mr-scalable --with-pmi=/opt/cray/pmi/default --with-xpmem=/opt/cray/xpmem/default
 $ make
 $ make install
 ```
-
+Note if your frustrated with use of XPMEM, you'll need the following configure options:
+```
+$ ./configure --prefix=$HOME/sos --with-ofi=libfabric_install_dir --disable-fortran --disable-mr-scalable --with-pmi=/opt/cray/pmi/default --enable-hard-polling
+```
 If you get an error like this when the libsma is being linked:
 
 ```
