@@ -17,7 +17,7 @@ $ ./configure --prefix=$HOME/sos --with-ofi=libfabric_install_dir --disable-fort
 $ make
 $ make install
 ```
-Note if your frustrated with use of XPMEM, you'll need the following configure options:
+If you prefer not to use XPMEM for on-node communication, you must enable hard polling, as shown below:
 ```
 $ ./configure --prefix=$HOME/sos --with-ofi=libfabric_install_dir --disable-fortran --disable-mr-scalable --with-pmi=/opt/cray/pmi/default --enable-hard-polling
 ```
