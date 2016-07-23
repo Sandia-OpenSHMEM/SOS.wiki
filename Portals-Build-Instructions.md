@@ -13,7 +13,7 @@ In the following, we show how to build using InfiniBand Verbs support in Portals
 Portals 4 is currently downloaded by cloning the git repository:
 
 ```
-$ git clone --depth 10 https://github.com/regrant/portals4.git
+$ git clone --depth 10 https://github.com/Portals4/portals4.git
 ```
 
 After downloading, the following commands should be run within the ```portals4``` directory:
