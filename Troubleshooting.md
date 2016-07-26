@@ -28,6 +28,10 @@ Set the ```OSHRUN_LAUNCHER``` environment variable to the correct launcher.
 
 This is caused by a variation in the IB Verbs implementation.  Add ```--enable-zero-mrs``` to your Portals 4 configuration to correct for it.
 
+**My system does not have support for ummunotify.**
+
+If you’re running without ummunotify or KNEM, you’ll need to add the following env variable: PTL_DISABLE_MEM_REG_CACHE=1.  Note that this will negatively impact performance, but it will provide correctness on your system.
+
 # Performance Troubleshooting
 
 **Which combination of settings will get the best performance?**
