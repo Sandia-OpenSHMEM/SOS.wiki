@@ -40,7 +40,9 @@ For performance builds, we recommend disabling error checking ```--disable-error
 
 **I'm seeing a lot of noise in my performance numbers.**
 
-Portals 4 and some of the OFI builds utilize communication threads.  It is helpful to bind the SHMEM PEs and companion threads to a set of cores, using the --bind-to option from Hydra.  For example, the ```oshrun --bind-to core:2 ...``` assigns two cores to each PE and use ```oshrun -bind-to hwthread:2...``` for hardware thread assignment. For more details on binding options, run ```oshrun --bind-to -h```.
+Portals 4 and some OFI providers utilize communication threads.  It is helpful to bind the SHMEM PEs and companion threads to a set of cores, using the --bind-to option from Hydra.  For example, the ```oshrun --bind-to core:2 ...``` assigns two cores to each PE and use ```oshrun -bind-to hwthread:2...``` for hardware thread assignment. For more details on binding options, run ```oshrun --bind-to -h```.
+
+The OFI sockets provider allows you to directly control the affinity of the progress thread through the ```FI_SOCKETS_PE_AFFINITY``` environment variable.  See the output of the ```fi_info -e``` command for details.
 
 If you are using Portals 4 revision ```32c452f``` or later, you can set the environment variable ```PTL_PROGRESS_NOSLEEP=1``` to prevent the Portals progress thread from sleeping.  This eliminates noise from waking up the progress thread, but requires that the progress thread is assigned its own hardware thread.
 
