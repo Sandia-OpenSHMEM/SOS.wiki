@@ -12,7 +12,11 @@ SOS implements the ```shmem_global_exit()``` routine using the process manager's
 
 **OFI is not selecting the right provider.**
 
-The ```SMA_OFI_USE_PROVIDER``` environment variable can be used to request a specific provider from libfabric, e.g. ```SMA_OFI_USE_PROVIDER=sockets```.
+The ```SMA_OFI_PROVIDER``` environment variable can be used to request a specific provider from libfabric, e.g. ```SMA_OFI_PROVIDER=sockets```.
+
+**OFI is not selecting the right domain/fabric.**
+
+The ```SMA_OFI_DOMAIN``` and ```SMA_OFI_FABRIC``` environment variables can be used to request a specific domain or fabric from libfabric.  The domain and fabric names can be queried by running the ```fi_info -v``` command.  See the SOS README file for additional details.
 
 **I'm seeing several failures in the test suite when using the sockets build of Portals 4.**
 
