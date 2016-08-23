@@ -47,7 +47,7 @@ Note if your Cray XC system is running SLURM, you may be able to substitute
 --with-pmi=/opt/slurm/default
 ``` 
 
-if you wish to use the SLURM PMI for out-of-band PMI based data exchange required at startup of a job.  Unfortunately, at some sites, in particular the NERSC cori system, this package has been removed.
+if SLURM PMI was installed in the default location.
 
 ### Testing the build
 
