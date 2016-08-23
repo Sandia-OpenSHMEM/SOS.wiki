@@ -47,7 +47,7 @@ Note if your Cray XC system is running SLURM, you may be able to substitute
 --with-pmi=/opt/slurm/default
 ``` 
 
-if SLURM PMI was installed in the default location.
+if SLURM PMI was installed in the default location.  This is not the case for the NERSC cori system. 
 
 ### Testing the build
 
