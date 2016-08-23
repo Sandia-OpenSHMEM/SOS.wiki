@@ -9,7 +9,7 @@ for building libfabric with the GNI provider activated.
 
 ### Building Sandia OpenSHMEM to use the libfabric GNI provider
 
-A particular set of configure options are required for SOS to use the libfabric GNI provider (and to pick up Cray XPMEM):
+Use the following configure options to build SOS to use the libfabric GNI provider, with Cray XPMEM and Cray PMI:
 
 ```
 $ ./autogen.sh
@@ -21,6 +21,13 @@ If you prefer not to use XPMEM for on-node communication, you must enable hard p
 ```
 $ ./configure --prefix=$HOME/sos --with-ofi=libfabric_install_dir --disable-fortran --disable-mr-scalable --with-pmi=/opt/cray/pmi/default --enable-hard-polling
 ```
+
+On the NERSC Cori system, one can optionally used SLURM PMI.  In which case, use the following PMI related configure
+options when configuring SOS:
+```
+--with-pmi --with-pmi-libdir=/usr/lib64/slurmpmi --enable-pmi1
+```
+
 If you get an error like this when the libsma is being linked:
 
 ```
