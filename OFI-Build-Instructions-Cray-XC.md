@@ -44,7 +44,7 @@ this likely means that your libfabric needs to be rebuilt.  This can happen afte
 Note if your Cray XC system is running SLURM, you may be able to substitute 
 
 ```
---with-pmi=/opt/slurm/default
+--with-pmi=/opt/slurm/default  --enable-pmi1
 ``` 
 
 if SLURM PMI was installed in the default location.  This is not the case for the NERSC cori system. 
