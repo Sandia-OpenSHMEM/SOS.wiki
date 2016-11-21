@@ -71,6 +71,8 @@ $ export PATH=$HOME/sos/bin:$PATH
 
 Once SOS is in your path, you can use the compiler wrapper ```oshcc``` to compile your application and the launcher wrapper ```oshrun``` to run it.
 
+Additionally you can utilize SMA_SYMMETRIC_HEAP_USE_HUGE_PAGES when applicable 
+
 There is a gotcha if you had to use the Cray PMI, i.e. you used ```--with-pmi=/opt/cray/pmi/default``` when building SOS.  You have to set the following  environment variable in your ```.bashrc``` file or equivalent for your favorite shell:
 
 ```
@@ -86,3 +88,4 @@ for your favorite shell:
 ```
 export SMA_OFI_ATOMIC_CHECKS_WARN=1
 ```
+
