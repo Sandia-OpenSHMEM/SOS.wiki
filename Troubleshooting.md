@@ -18,6 +18,10 @@ The ```SMA_OFI_PROVIDER``` environment variable can be used to request a specifi
 
 The ```SMA_OFI_DOMAIN``` and ```SMA_OFI_FABRIC``` environment variables can be used to request a specific domain or fabric from libfabric.  The domain and fabric names can be queried by running the ```fi_info -v``` command.  See the SOS README file for additional details.
 
+**CMA runs fail with "Operation Not Permitted" error.**
+
+You may need to disable Linux ptrace protrection: https://wiki.ubuntu.com/SecurityTeam/Roadmap/KernelHardening#ptrace_Protection
+
 **I'm seeing several failures in the test suite when using the sockets build of Portals 4.**
 
 Unfortunately, this is a known issue.  For sockets builds, we recommend using OFI.
