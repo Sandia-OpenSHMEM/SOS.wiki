@@ -54,7 +54,7 @@ if SLURM PMI was installed in the default location.  This is not the case for th
 To test your build on a Cray XC system using SLURM, use the following ```$ make check``` command line:
 
 ```
-make check TEST_RUNNER="srun -n 2 --exclusive"
+make check TEST_RUNNER="srun -n 2 -C haswell --exclusive"
 ```
 If you Cray XC system is using aprun, use
 ```
