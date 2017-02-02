@@ -13,13 +13,13 @@ Use the following configure options to build SOS to use the libfabric GNI provid
 
 ```
 $ ./autogen.sh
-$ ./configure --prefix=$HOME/sos --with-ofi=libfabric_install_dir --disable-fortran --disable-mr-scalable --with-pmi=/opt/cray/pmi/default --with-xpmem=/opt/cray/xpmem/default
+$ ./configure --prefix=$HOME/sos --with-ofi=libfabric_install_dir --disable-fortran --disable-mr-scalable --with-pmi=/opt/cray/pmi/default --with-xpmem=/opt/cray/xpmem/default --enable-threads --enable-completion-polling
 $ make
 $ make install
 ```
 If you prefer not to use XPMEM for on-node communication, you must enable hard polling, as shown below:
 ```
-$ ./configure --prefix=$HOME/sos --with-ofi=libfabric_install_dir --disable-fortran --disable-mr-scalable --with-pmi=/opt/cray/pmi/default --enable-hard-polling
+$ ./configure --prefix=$HOME/sos --with-ofi=libfabric_install_dir --disable-fortran --disable-mr-scalable --with-pmi=/opt/cray/pmi/default --enable-hard-polling --enable-threads --enable-completion-polling
 ```
 
 On the NERSC Cori system, one can optionally used SLURM PMI.  In which case, use the following PMI related configure
