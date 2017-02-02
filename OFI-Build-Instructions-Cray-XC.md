@@ -28,6 +28,11 @@ options when configuring SOS:
 --with-pmi --with-pmi-libdir=/usr/lib64/slurmpmi --enable-pmi1
 ```
 
+For some reason SLURM PMI libraries are in a different location on the NERSC edison system.  If you wish to use the edison system, use the following PMI relate configure options when configure SOS:
+```
+--with-pmi=/opt/slurm/default --with-pmi-libdir=/opt/slurm/default/lib64/slurmpmi --enable-pmi1
+```
+
 If you get an error like this when the libsma is being linked:
 
 ```
