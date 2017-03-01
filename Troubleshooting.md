@@ -16,7 +16,7 @@ The ```SMA_OFI_PROVIDER``` environment variable can be used to request a specifi
 
 **OFI is not selecting the right domain/fabric.**
 
-The ```SMA_OFI_DOMAIN``` and ```SMA_OFI_FABRIC``` environment variables can be used to request a specific domain or fabric from libfabric.  The domain and fabric names can be queried by running the ```fi_info -c "FI_RMA|FI_ATOMIC" -t FI_EP_RDM``` command provided with libfabric.  See the SOS README file for additional details.
+The ```SMA_OFI_DOMAIN``` and ```SMA_OFI_FABRIC``` environment variables can be used to request a specific domain or fabric from libfabric.  The domain and fabric names can be queried by running the ```fi_info -c "FI_RMA|FI_ATOMIC" -t FI_EP_RDM``` program provided with libfabric.  See the SOS README file for additional details.
 
 **CMA runs fail with "Operation Not Permitted" error.**
 
