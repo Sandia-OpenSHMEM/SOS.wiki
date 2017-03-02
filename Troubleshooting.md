@@ -22,6 +22,13 @@ The ```SMA_OFI_DOMAIN``` and ```SMA_OFI_FABRIC``` environment variables can be u
 
 You may need to disable Linux ptrace protrection: https://wiki.ubuntu.com/SecurityTeam/Roadmap/KernelHardening#ptrace_Protection
 
+**PSM2 error can't open hfi unit.**
+
+this bug has been filed:
+http://ibbugzilla.ph.intel.com/bugzilla/show_bug.cgi?id=135318
+
+and the fix should be in libpsm2 > 10.2.84. The set the PSM2_SHAREDCONTEXTS environment variable to zero in the meantime.
+
 **I'm seeing several failures in the test suite when using the sockets build of Portals 4.**
 
 Unfortunately, this is a known issue.  For sockets builds, we recommend using OFI.
