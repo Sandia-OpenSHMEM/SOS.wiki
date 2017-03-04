@@ -54,7 +54,7 @@ Note if your Cray XC system is running SLURM, you may be able to substitute
 
 if SLURM PMI was installed in the default location.  This is not the case for the NERSC cori system. 
 
-### Woes of not using RPATH 
+### Woes of not using RPATH (OBSOLETE - THIS PROBLEM IS FIXED IN 1.3.2 and newer releases of SOS)
 
 The SOS doesn't do a good job of rpathing shared libraries and binaries (including make check tests) at the time of this writing. That means you will likely need to adjust your LD_LIBRARY_PATH to pick up the right libfabric.so and the right libpmi.so.  This is left as an exercise to the reader.
 
