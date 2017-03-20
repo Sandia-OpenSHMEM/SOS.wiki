@@ -24,10 +24,25 @@ You may need to disable Linux ptrace protrection: https://wiki.ubuntu.com/Securi
 
 **PSM2 error: can't open hfi unit.**
 
-this bug has been filed:
+If the following error is printed at launch:
+```
+hfi_userinit: assign_context command failed: Invalid argument
+PSM2 can't open hfi unit: -1 (err=23)
+```
+then please set the PSM2_SHAREDCONTEXTS environment variable to 0.
+
+This bug has been filed:
 http://ibbugzilla.ph.intel.com/bugzilla/show_bug.cgi?id=135318
 
-and the fix should be in libpsm2 > 10.2.84. Please set the PSM2_SHAREDCONTEXTS environment variable to zero in the meantime.
+and the fix should be in libpsm2 > 10.2.84. 
+
+**PSM2 error: message from unknown process.**
+
+The following error:
+```
+Received eager message(s) ptype=0x1 opcode=0xcc from an unknown process
+```
+likely means that a previous job with the same PSM2_UUID is still running (i.e. didn’t terminate properly).  Killing any latent processes should remove the error.
 
 **I'm seeing several failures in the test suite when using the sockets build of Portals 4.**
 
@@ -36,6 +51,8 @@ Unfortunately, this is a known issue.  For sockets builds, we recommend using OF
 **The ```oshrun``` wrapper is not choosing the right launcher.**
 
 Set the ```OSHRUN_LAUNCHER``` environment variable to the correct launcher.
+
+
 
 # Troubleshooting the Portals Build
 
