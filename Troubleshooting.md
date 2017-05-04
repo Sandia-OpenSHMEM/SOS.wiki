@@ -79,3 +79,9 @@ The OFI sockets provider allows you to directly control the affinity of the prog
 If you are using Portals 4 revision ```32c452f``` or later, you can set the environment variable ```PTL_PROGRESS_NOSLEEP=1``` to prevent the Portals progress thread from sleeping.  This eliminates noise from waking up the progress thread, but requires that the progress thread is assigned its own hardware thread.
 
 Additional noise can come from bounce buffering in the SOS runtime system.  This can be disabled with the following environment variable setting, ```SMA_BOUNCE_SIZE=0```.
+
+# Fortran Users
+
+**OpenSHMEM functions like shmem_my_pe are not defined?**
+
+That's right!  SHMEM implementations have historically waffled on whether these functions are declared in the header file or by the application.  The OpenSHMEM specification chose the latter semantic.  If you would like a header file that includes all of the function declarations, it can be selected when configuring the build via the ```--enable-long-fortran-header``` option.
