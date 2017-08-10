@@ -54,6 +54,15 @@ Note if your Cray XC system is running SLURM, you may be able to substitute
 
 if SLURM PMI was installed in the default location.  This is not the case for the NERSC cori system. 
 
+**SPECIAL NOTE FOR NERSC USERS AS OF 8/8/17**
+It appears that the Cray PE group has elected to move the install location of Cray PMI.  Probably
+this is associated with some arbitrary release of the Cray PE software (different from the Cray
+OS released software).  So, the above configure options need to be slightly modified:
+```
+--with-pmi=/opt/cray/pe/pmi/default
+```
+should be used in place of ```/opt/cray/pmi/default```.
+
 ### Woes of not using RPATH (OBSOLETE - THIS PROBLEM IS FIXED IN 1.3.2 and newer releases of SOS)
 
 The SOS doesn't do a good job of rpathing shared libraries and binaries (including make check tests) at the time of this writing. That means you will likely need to adjust your LD_LIBRARY_PATH to pick up the right libfabric.so and the right libpmi.so.  This is left as an exercise to the reader.
