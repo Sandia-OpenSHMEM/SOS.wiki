@@ -2,7 +2,15 @@ This section provides documentation for developers and those interested in the w
 
 ## Overall Software Design
 
-Language bindings -> Internal, transport-independent API -> Shared memory transport -> Networking transport
+SOS is comprised of several software layers:
+
+1. Generic language bindings (C11/C++)
+1. Language bindings (C/Fortran)
+1. Internal, transport-independent API (shmem_internal_*)
+1. Shared memory transport (XPMEM, CMA, memcpy)
+1. Networking transport (Portals, OFI)
+
+Aggressive inlining is used to reduce code path lengths for critical path operations.  Most operations collapse into a single SOS function call.  The OFI library also supports a direct mode, where provider code is inlined into SOS, further reducing code path lengths when that transport is used.  Code that implements the generic language bindings in inlined into the application and collapsed at compile time into a C routine invocation.
 
 ## Language Bindings Generation
 
