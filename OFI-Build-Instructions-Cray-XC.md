@@ -9,6 +9,8 @@ for building libfabric with the GNI provider activated.
 
 ### Building Sandia OpenSHMEM to use the libfabric GNI provider
 
+First, make sure you have the Cray provided PrgEnv-gnu module loaded.  The GNI provider requires C11 atomics and the Intel compilers (at least up to 18.0.0.128) doesn't support them.  
+
 Use the following configure options to build SOS to use the libfabric GNI provider, with Cray XPMEM and Cray PMI:
 
 ```
