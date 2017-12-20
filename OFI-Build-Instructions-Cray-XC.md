@@ -21,6 +21,11 @@ If you prefer not to use XPMEM for on-node communication, you must enable hard p
 ```
 $ ./configure --prefix=$HOME/sos --with-ofi=libfabric_install_dir --disable-fortran --disable-mr-scalable --with-pmi=/opt/cray/pmi/default --enable-hard-polling --enable-threads --enable-completion-polling
 ```
+Note that owing to a feature of Cray PMI, you will need to set the following environment variable before running OpenSHMEM jobs:
+```
+export PMI_MAX_KVS_ENTRIES=10000000
+```
+Note the maximum number of kvs entries may need to be increased depending on your job size.
 
 On the NERSC Cori system, one can optionally used SLURM PMI.  In which case, use the following PMI related configure
 options when configuring SOS:
