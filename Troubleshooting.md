@@ -44,6 +44,14 @@ Received eager message(s) ptype=0x1 opcode=0xcc from an unknown process
 ```
 likely means that a previous job with the same PSM2_UUID is still running (i.e. didn’t terminate properly).  Killing any latent processes should remove the error.
 
+**PSM2 error: assertion failure**
+
+The following error:
+```
+Assertion failure at [...]/ptl_ips/ips_proto.c:1877: (scb->payload_size & 0x3) == 0
+```
+Is caused by a bug in an older version of PSM2, please upgrade your PSM2 library.
+
 **I'm seeing several failures in the test suite when using the sockets build of Portals 4.**
 
 Unfortunately, this is a known issue.  For sockets builds, we recommend using OFI.
