@@ -4,11 +4,27 @@ Below are some helpful tips to commonly encountered problems.
 
 **I think I found a bug!**
 
-Great!  Please check the issues page to see if has already been reported.  If not, file a new issue.  Full output, build settings, and a test case that reproduces it will help us to diagnose and correct the error.
+Great!  Please check the issues page to see if has already been reported.  If not, please file a new issue.
+
+Full output (enabling the ```SHMEM_INFO``` and ```SHMEM_DEBUG``` environment variables will produce additional output that is helpful to developers), build settings, and a test case that reproduces it will help us to diagnose and correct the error.
+
+**CMA runs fail with "Operation Not Permitted" error.**
+
+You may need to disable Linux ptrace protrection: https://wiki.ubuntu.com/SecurityTeam/Roadmap/KernelHardening#ptrace_Protection
+
+# Troubleshooting the process manager
+
+SOS supports a number of different process manager configurations, check ```configure --help``` for details.
 
 **I'm seeing a failure in the global_exit test case.**
 
 SOS implements the ```shmem_global_exit()``` routine using the process manager's ```PMI_abort()``` functionality.  In older versions of Hydra, this was not implemented properly.  Please update to Hydra 3.2 or newer.
+
+**The ```oshrun``` wrapper is not choosing the right launcher.**
+
+Set the ```OSHRUN_LAUNCHER``` environment variable to the correct launcher.
+
+# Troubleshooting the OFI build
 
 **OFI is not selecting the right provider.**
 
@@ -18,9 +34,7 @@ The ```SMA_OFI_PROVIDER``` environment variable can be used to request a specifi
 
 The ```SMA_OFI_DOMAIN``` and ```SMA_OFI_FABRIC``` environment variables can be used to request a specific domain or fabric from libfabric.  The domain and fabric names can be queried by running the ```fi_info -c "FI_RMA|FI_ATOMIC" -t FI_EP_RDM``` program provided with libfabric.  See the SOS README file for additional details.
 
-**CMA runs fail with "Operation Not Permitted" error.**
-
-You may need to disable Linux ptrace protrection: https://wiki.ubuntu.com/SecurityTeam/Roadmap/KernelHardening#ptrace_Protection
+## Troubleshooting the PSM2 provider
 
 **PSM2 error: can't open hfi unit.**
 
@@ -52,17 +66,22 @@ Assertion failure at [...]/ptl_ips/ips_proto.c:1877: (scb->payload_size & 0x3) =
 ```
 Is caused by a bug in an older version of PSM2, please upgrade your PSM2 library.
 
+**PSM2 and SHMEM_THREAD_MULTIPLE**
+
+The following error message when initializing SOS in ```SHMEM_THREAD_MULTIPLE``` mode:
+```
+[0000] WARN:  transport_ofi.c:1182: query_for_fabric
+[0000]        OFI transport did not find any valid fabric services (provider=<auto>)
+[0000] ERROR: init.c:259: shmem_internal_init
+[0000]        Transport init failed (-61)
+```
+May occur because PSM2 provider supports the ```FI_THREAD_COMPLETION``` model instead of the default ```FI_THREAD_SAFE``` mode that is assumed by SOS.  To enable support for ```FI_THREAD_COMPLETION```, SOS must be configured with the ```--enable-thread-completion``` flag.
+
+# Troubleshooting the Portals Build
+
 **I'm seeing several failures in the test suite when using the sockets build of Portals 4.**
 
 Unfortunately, this is a known issue.  For sockets builds, we recommend using OFI.
-
-**The ```oshrun``` wrapper is not choosing the right launcher.**
-
-Set the ```OSHRUN_LAUNCHER``` environment variable to the correct launcher.
-
-
-
-# Troubleshooting the Portals Build
 
 **I got the following error message: ```ptl_mr.c:456: mr_lookup: Assertion `res == ((void *)0)' failed.```**
 
