@@ -8,9 +8,11 @@ Great!  Please check the issues page to see if has already been reported.  If no
 
 Full output (enabling the ```SHMEM_INFO``` and ```SHMEM_DEBUG``` environment variables will produce additional output that is helpful to developers), build settings, and a test case that reproduces it will help us to diagnose and correct the error.
 
-**CMA runs fail with "Operation Not Permitted" error.**
+**CMA runs fail with an "Operation Not Permitted" error.**
 
 You may need to disable Linux ptrace protrection: https://wiki.ubuntu.com/SecurityTeam/Roadmap/KernelHardening#ptrace_Protection
+
+In Ubuntu, this can be done by running ```sudo sysctl kernel.yama.ptrace_scope=0``` on the nodes that will execute OpenSHMEM processes.
 
 # Troubleshooting the process manager
 
