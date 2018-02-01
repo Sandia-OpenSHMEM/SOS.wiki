@@ -36,6 +36,18 @@ The ```SMA_OFI_PROVIDER``` environment variable can be used to request a specifi
 
 The ```SMA_OFI_DOMAIN``` and ```SMA_OFI_FABRIC``` environment variables can be used to request a specific domain or fabric from libfabric.  The domain and fabric names can be queried by running the ```fi_info -c "FI_RMA|FI_ATOMIC" -t FI_EP_RDM``` program provided with libfabric.  See the SOS README file for additional details.
 
+**OFI reports "No space left on device" (e.g. on the Cray Aries interconnect)**
+
+The following warning suggests that the default maximum number of STX resources (16) is too high:
+```
+Warning: Unable to initialize DLA, GNI_RC_ERROR_RESOURCE at line 506 in file cdm.c
+WARN:  ../../src/transport_ofi.c:585: bind_enable_cntr_ep_resources
+       fi_ep_bind STX to CNTR endpoint failed
+WARN:  ../../src/transport_ofi.c:1340: shmem_transport_ofi_ctx_init
+       context bind/enable CNTR endpoint failed (No space left on device)
+````
+Lowering the value of the environment variable SHMEM_OFI_STX_MAX fixes this issue.
+
 ## Troubleshooting the PSM2 provider
 
 **PSM2 error: can't open hfi unit.**
