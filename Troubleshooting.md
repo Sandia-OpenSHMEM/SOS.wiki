@@ -113,13 +113,15 @@ If you’re running without ummunotify or KNEM, you’ll need to add the followi
 
 **Which combination of settings will get the best performance?**
 
-For performance builds, we recommend disabling error checking ```--disable-error-checking``` and enabling remote virtual addressing ```--enable-remote-virtual-addressing```.  A high-performance OFI provider or Portals 4 build is also required.
+For performance builds, we recommend disabling error checking ```--disable-error-checking``` and enabling remote virtual addressing ```--enable-remote-virtual-addressing```.  Note that remote virtual addressing is incompatible with ASLR.  If ASLR is enabled, disabling position-independent executable code via `LDFLAGS` may be a workable solution.  When taking this route, also configure with `--disable-aslr-check`.  A high-performance OFI provider or Portals 4 build is also required.
 
 **I'm seeing a lot of noise in my performance numbers.**
 
 Portals 4 and some OFI providers utilize communication threads.  It is helpful to bind the SHMEM PEs and companion threads to a set of cores, using the --bind-to option from Hydra.  For example, the ```oshrun --bind-to core:2 ...``` assigns two cores to each PE and use ```oshrun -bind-to hwthread:2...``` for hardware thread assignment. For more details on binding options, run ```oshrun --bind-to -h```.
 
 The OFI sockets provider allows you to directly control the affinity of the progress thread through the ```FI_SOCKETS_PE_AFFINITY``` environment variable.  See the output of the ```fi_info -e``` command for details.
+
+The PSM2 provider allows you to control the duty cycle and affinity of the progress thread through the `FI_PSM2_PROG_INTERVAL` and `FI_PSM2_PROG_AFFINITY` environment variables.  Refer to the provider manpage for additional details.
 
 If you are using Portals 4 revision ```32c452f``` or later, you can set the environment variable ```PTL_PROGRESS_NOSLEEP=1``` to prevent the Portals progress thread from sleeping.  This eliminates noise from waking up the progress thread, but requires that the progress thread is assigned its own hardware thread.
 
