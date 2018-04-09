@@ -52,6 +52,9 @@ options hfi1 num_user_contexts=80
 ```
 The Intel&reg; Omni-Path Architecture 100 HFI supports up to 160 contexts, but you may find optimal performance with 80.
 
+**<u>Lazy Connections with libfabric v1.6</u>**
+
+In libfabric v1.6, the PSM2 provider transitioned to using separate PSM2 endpoints for each OFI endpoint, whereas in the past all communication was multiplexed over a single PSM2 endpoint. Setting the `FI_PSM2_LAZY_CONN` environment variable ensures that unnecessary connections between remote endpoints which never communicate are not made, which may improve performance during finalization.
 
 ## Portals 4 Performance Considerations:
 
