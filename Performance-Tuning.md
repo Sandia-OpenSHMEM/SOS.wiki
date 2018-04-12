@@ -50,7 +50,7 @@ You can put a file `hfi1.conf` under `/etc/modprobe.d` to make this the default 
 ```
 options hfi1 num_user_contexts=80
 ```
-While the Intel&reg; Omni-Path Architecture 100 HFI supports 80 contexts, you will likely achieve better  performance with a smaller number of contexts, because each context consumes hardware resources.
+While the Intel&reg; Omni-Path Architecture 100 HFI supports 80 contexts, you will likely achieve better  performance with fewer contexts, because each context consumes hardware resources.
 
 Please see the [STX section below](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Performance-Tuning#shareable-transmit-contexts-stxs) for more detailed information about optimizing the utilization of STX resources on other providers.
 
