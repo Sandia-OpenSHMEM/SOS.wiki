@@ -38,7 +38,7 @@ SOS can also improve progress performance with the "manual progress" mode.  To e
 
 **<u>Shareable Transmit Contexts (STXs)</u>**
 
-More information about about STXs is below.  For PSM2, it may be necessary for the system administrator to configure the HFI for a larger number of contexts.  For example, if you want 80 contexts, first remove the hfi1 module:
+More information about about STXs is below.  With the PSM2 provider, the Host to Fabric Interface (HFI) driver may restrict the number of PEs per device to be no more than number of processor cores on the compute node. If you want to oversubscribe PEs to the CPU (e.g., to run 1 PE per Intel&reg; Hyper-Thread), it may be necessary for the system administrator to configure the HFI to permit a larger number of contexts.  For example, if you want 80 contexts, first remove the hfi1 module:
 ```
 $ rmmod hfi1
 ```
