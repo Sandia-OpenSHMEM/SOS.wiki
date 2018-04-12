@@ -42,15 +42,15 @@ By default with the PSM2 provider, the Host Fabric Interface (HFI) driver may re
 ```
 $ rmmod hfi1
 ```
-Then reload it with different parameter, for example, 80:
+Then reload it with the new parameter:
 ```
 $ modprobe hfi1 num_user_contexts=80
 ```
-You can put a file `hfi1.conf` under `/etc/modprobe.d` to make this the default parameter. Content of the file:
+You can put a file `hfi1.conf` under `/etc/modprobe.d` to make this the default parameter. The contents of the file would be:
 ```
 options hfi1 num_user_contexts=80
 ```
-The Intel&reg; Omni-Path Architecture 100 HFI supports up to 160 contexts, but you may find optimal performance with 80.
+While the Intel&reg; Omni-Path Architecture 100 HFI supports 80 contexts, you will likely achieve optimal  performance with a smaller number of contexts, because each context consumes hardware resources.
 
 Please see the [STX section below](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Performance-Tuning#shareable-transmit-contexts-stxs) for more detailed information about optimizing the utilization of STX resources on other providers.
 
