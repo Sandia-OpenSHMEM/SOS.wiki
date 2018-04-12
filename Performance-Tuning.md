@@ -46,7 +46,7 @@ Then reload it with the new parameter:
 ```
 $ modprobe hfi1 num_user_contexts=80
 ```
-You can put a file `hfi1.conf` under `/etc/modprobe.d` to make this the default parameter. The contents of the file would be:
+You can put a file `hfi1.conf` under `/etc/modprobe.d` to make this the default parameter. The contents of the file would then be:
 ```
 options hfi1 num_user_contexts=80
 ```
