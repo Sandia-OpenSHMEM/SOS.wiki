@@ -42,7 +42,7 @@ By default with the PSM2 provider, the Host Fabric Interface (HFI) driver may re
 ```
 $ rmmod hfi1
 ```
-Then reload it with different parameter:
+Then reload it with different parameter, for example, 80:
 ```
 $ modprobe hfi1 num_user_contexts=80
 ```
