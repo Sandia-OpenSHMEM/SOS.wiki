@@ -38,7 +38,7 @@ SOS can also improve progress performance with the "manual progress" mode.  To e
 
 **<u>Shareable Transmit Contexts (STXs)</u>**
 
-More detailed information about about [STXs is below](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Performance-Tuning#shareable-transmit-contexts-stxs).  With the PSM2 provider, the Host to Fabric Interface (HFI) driver may restrict the number of PEs per device to be no more than number of processor cores on the compute node. If you want to oversubscribe PEs to the CPU (e.g., to run 1 PE per Intel&reg; Hyper-Thread), it may be necessary for the system administrator to configure the HFI to permit a larger number of contexts.  For example, if you want 80 contexts, first remove the hfi1 module:
+By default with the PSM2 provider, the Host Fabric Interface (HFI) driver may restrict the number of PEs per device to be no more than number of processor cores on the compute node. If you want to oversubscribe PEs to the available physical cores (e.g., to run 1 PE per Intel&reg; Hyper-Threaded logical core), it may be necessary for the system administrator to configure the HFI to permit a larger number of contexts.  For example, if you want 80 contexts, first remove the hfi1 module:
 ```
 $ rmmod hfi1
 ```
@@ -51,6 +51,8 @@ You can put a file `hfi1.conf` under `/etc/modprobe.d` to make this the default 
 options hfi1 num_user_contexts=80
 ```
 The Intel&reg; Omni-Path Architecture 100 HFI supports up to 160 contexts, but you may find optimal performance with 80.
+
+Please see the [STX section below](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Performance-Tuning#shareable-transmit-contexts-stxs) for more detailed information about optimizing the utilization of STX resources on other providers.
 
 **<u>Lazy Connections with libfabric v1.6</u>**
 
