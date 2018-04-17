@@ -56,7 +56,7 @@ Please see the [STX section below](https://github.com/Sandia-OpenSHMEM/SOS/wiki/
 
 **<u>Lazy Connections with libfabric v1.6</u>**
 
-In libfabric v1.6, the PSM2 provider transitioned to using separate PSM2 endpoints for each OFI endpoint, whereas in the past all communication was multiplexed over a single PSM2 endpoint. Setting the `FI_PSM2_LAZY_CONN` environment variable ensures that unnecessary connections between remote endpoints which never communicate are not made, which may improve performance during finalization.
+In libfabric v1.6, the PSM2 provider transitioned to using separate PSM2 endpoints for each OFI endpoint, whereas in the past all communication was multiplexed over a single PSM2 endpoint. Setting the `FI_PSM2_LAZY_CONN` environment variable ensures that unnecessary connections between remote endpoints which never communicate are not made, which may improve performance during SOS finalization.  Setting `FI_PSM2_LAZY_CONN` moves the connection setup overhead from initialization time to the very first communication between each endpoint pair. Usually the overhead can be amortized over later communication activities.  For applications that have few communications over each connection, the overhead can be more perceivable.  But even for such cases, the overall time may be similar because the initialization time is reduced.
 
 ## Portals 4 Performance Considerations:
 
