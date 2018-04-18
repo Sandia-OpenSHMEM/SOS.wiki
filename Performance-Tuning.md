@@ -58,6 +58,9 @@ Please see the [STX section below](https://github.com/Sandia-OpenSHMEM/SOS/wiki/
 
 In libfabric v1.6, the PSM2 provider transitioned to using separate PSM2 endpoints for each OFI endpoint, whereas in the past all communication was multiplexed over a single PSM2 endpoint. Setting the `FI_PSM2_LAZY_CONN` environment variable ensures that unnecessary connections between remote endpoints which never communicate are not made, which may improve performance during SOS finalization.  Setting `FI_PSM2_LAZY_CONN` moves the connection setup overhead from initialization time to the very first communication between each endpoint pair. Usually the overhead can be amortized over later communication activities.  For applications that have few communications over each connection, the overhead can be more perceivable.  But even for such cases, the overall time may be similar because the initialization time is reduced.
 
+**<u>Process Affinity</u>**
+As described above, the `bind-to "X"` argument to the launcher (or `--cpu_bind` argument to `srun`, etc.) have considerable effects on application performance.  On PSM2, the optimal value for `"X"` depends on the number of processes, threads, NUMA effects, and the application.  Binding to `core` is usually a good place to start, but highly threaded application on mulit-socket systems may benefit from `--bind-to node` or similar.  
+
 ## Portals 4 Performance Considerations:
 
 If you are using Portals 4 revision ```32c452f``` or later, you can set the environment variable ```PTL_PROGRESS_NOSLEEP=1``` to prevent the Portals progress thread from sleeping.  This eliminates noise from waking up the progress thread, but requires that the progress thread is assigned its own hardware thread.
