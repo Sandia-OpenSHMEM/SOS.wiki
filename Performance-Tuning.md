@@ -62,6 +62,14 @@ In libfabric v1.6, the PSM2 provider transitioned to using separate PSM2 endpoin
 
 As described in the [FAQ](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Performance-Tuning#faq) above, the `--bind-to "X"` argument to the launcher (or `--cpu_bind` argument to `srun`, etc.) have considerable effects on application performance.  On PSM2, the optimal value for `"X"` depends on the number of processes, threads, NUMA effects, and the application.  Binding to `core` is usually a good place to start, but highly threaded application on mulit-socket systems may benefit from `--bind-to node` or similar.  
 
+**<u>Multiple HFI</u>**
+
+If the system provides multiple HFI units, the selection of one particular HFI unit can be made through the environment variable `HFI_UNIT`. As an example, selection of the first HFI unit can be achieved by:
+```
+export HFI_UNIT=0
+```
+By default, `HFI_UNIT` is unset and thus all available units in the system are auto-detected and used. 
+
 ## Portals 4 Performance Considerations:
 
 If you are using Portals 4 revision ```32c452f``` or later, you can set the environment variable ```PTL_PROGRESS_NOSLEEP=1``` to prevent the Portals progress thread from sleeping.  This eliminates noise from waking up the progress thread, but requires that the progress thread is assigned its own hardware thread.
