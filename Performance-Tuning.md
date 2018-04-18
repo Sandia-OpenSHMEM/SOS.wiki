@@ -60,7 +60,7 @@ In libfabric v1.6, the PSM2 provider transitioned to using separate PSM2 endpoin
 
 **<u>Process Affinity</u>**
 
-As described above, the `bind-to "X"` argument to the launcher (or `--cpu_bind` argument to `srun`, etc.) have considerable effects on application performance.  On PSM2, the optimal value for `"X"` depends on the number of processes, threads, NUMA effects, and the application.  Binding to `core` is usually a good place to start, but highly threaded application on mulit-socket systems may benefit from `--bind-to node` or similar.  
+As described in the [FAQ](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Performance-Tuning#faq) above, the `bind-to "X"` argument to the launcher (or `--cpu_bind` argument to `srun`, etc.) have considerable effects on application performance.  On PSM2, the optimal value for `"X"` depends on the number of processes, threads, NUMA effects, and the application.  Binding to `core` is usually a good place to start, but highly threaded application on mulit-socket systems may benefit from `--bind-to node` or similar.  
 
 ## Portals 4 Performance Considerations:
 
