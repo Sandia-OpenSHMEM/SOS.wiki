@@ -10,5 +10,5 @@
 - [ ] Test the RPM package build.
 
 ## Miscellaneous Tasks
-- [ ] Synchronize the external sos-test repository and tag it with the corresponding version number.
+- [ ] Synchronize the external openshmem-org/sos-test repository and tag it with the corresponding version number.
 - [ ] (Post release) synchronize upstream dependencies (OMPI configury, PMI-simple, dlmalloc, uthash, etc.) 
