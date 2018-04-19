@@ -8,3 +8,7 @@
 - [ ] Test with Portals 4 reference implementation (must be done on an InfiniBand cluster).
 - [ ] Test that the tarball produced by `make dist` can be used to successfully build SOS (a common error is that newly added files are not included in the distribution).
 - [ ] Test the RPM package build.
+
+## Other Miscellaneous Tasks
+- [ ] Synchronize the external sos-test repository and tag it with the corresponding version number.
+- [ ] (Post release) synchronize upstream dependencies (OMPI configury, PMI-simple, dlmalloc, uthash, etc.) 
