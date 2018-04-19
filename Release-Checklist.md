@@ -11,4 +11,4 @@
 
 ## Miscellaneous Tasks
 - [ ] Synchronize the external openshmem-org/sos-test repository and tag it with the corresponding version number.
-- [ ] (Post release) synchronize upstream dependencies (OMPI configury, PMI-simple, dlmalloc, uthash, etc.) 
+- [ ] (Post release) synchronize upstream dependencies if necessary (OMPI configury, PMI-simple, dlmalloc, uthash, etc.) 
