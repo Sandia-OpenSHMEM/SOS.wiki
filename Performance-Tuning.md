@@ -8,7 +8,7 @@ For performance builds, we recommend disabling error checking ```--disable-error
 
 **I'm seeing a lot of noise in my performance numbers.**
 
-Portals 4 and some OFI providers utilize communication threads.  It is helpful to bind the SHMEM PEs and companion threads to a set of cores, using the --bind-to option from Hydra.  For example, the ```oshrun --bind-to core:2 ...``` assigns two cores to each PE and use ```oshrun -bind-to hwthread:2...``` for hardware thread assignment. For more details on binding options, run ```oshrun --bind-to -h```.
+Portals 4 and some OFI providers utilize communication threads.  It is helpful to bind the SHMEM PEs and companion threads to a set of cores, using the --bind-to option from Hydra.  For example, the ```oshrun --bind-to core:2 ...``` assigns two cores to each PE and use ```oshrun -bind-to hwthread:2...``` for hardware thread assignment. For more details on binding options, run ```oshrun --bind-to -h```.  In addition, multi-threaded applications may benefit from binding to a number of cores (roughly) equal to the number of application threads.  For example, when running `shmem_perf_suite`'s multi-threaded blocking put bandwidth test (`shmem_bw_put_ctx_perf`) with 8 threads, considering trying a command similar to: <br></br>`SHMEM_OFI_STX_MAX=9 oshrun --bind-to core:8 -ppn 1 -n 2 ./shmem_bw_put_ctx_perf -T 8 -C MULTIPLE`
 
 The OFI sockets provider allows you to directly control the affinity of the progress thread through the ```FI_SOCKETS_PE_AFFINITY``` environment variable.  See the output of the ```fi_info -e``` command for details.
 
