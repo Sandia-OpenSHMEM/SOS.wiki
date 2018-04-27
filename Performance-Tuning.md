@@ -18,6 +18,7 @@ If you are using Portals 4 revision ```32c452f``` or later, you can set the envi
 
 Additional noise can come from bounce buffering in the SOS runtime system.  This can be disabled with the following environment variable setting, ```SMA_BOUNCE_SIZE=0```.
 
+The process launcher itself can also be the source of variation in execution times for SOS applications.  If you still experience performance variation after addressing the issues above, please download the MPICH 3.2 Hydra process launcher from [this link](http://www.mpich.org/static/downloads/3.2/hydra-3.2.tar.gz) before reporting the issue to the SOS developers.
 
 
 ## OFI Performance Considerations:
