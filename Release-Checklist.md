@@ -7,7 +7,10 @@
 - [ ] Test with latest release of libfabric, including sockets, PSM2, and GNI providers.
 - [ ] Test with Portals 4 reference implementation (must be done on an InfiniBand cluster).
 - [ ] Test that the tarball produced by `make dist` can be used to successfully build SOS (a common error is that newly added files are not included in the distribution).
-- [ ] Test the RPM package build.
+- [ ] Test the RPM package build:
+    - `$ ./configure --with-ofi=$HOME/opt/libfabric --enable-pmi-simple`
+    - `$ make dist`
+    - `$ rpmbuild -ta ./sandia-openshmem-X.Y.Z.tar.gz --define "configargs --enable-pmi-simple --with-ofi=path-to-libfabric"`
 
 ## Miscellaneous Tasks
 - [ ] Synchronize the external openshmem-org/sos-test repository and tag it with the corresponding version number.
