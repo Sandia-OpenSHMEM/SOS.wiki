@@ -10,7 +10,7 @@
     - `$ make distcheck`
 - [ ] Test the RPM package build:
     - `$ ./configure --with-ofi=$HOME/opt/libfabric --enable-pmi-simple`
-    - `$ make dist`
+    - `$ make dist (note this doesn't work on Neptune)`
     - `$ rpmbuild -ta ./sandia-openshmem-X.Y.Z.tar.gz --define "configargs --enable-pmi-simple --with-ofi=path-to-libfabric"`
 
 ## Miscellaneous Tasks
