@@ -14,7 +14,7 @@ where `<libfabric_install_dir>` is an appropriate installation path.
 
 On the NERSC Cori and Edison systems, assure you have loaded the Cray-provided `PrgEnv-gnu` module.  The GNI provider requires C11 atomics, but the Intel compilers (at least up to 18.0.1) have [limited support for the atomic integer types](https://software.intel.com/en-us/forums/intel-c-compiler/topic/681815).
 
-### Building Sandia OpenSHMEM to use the libfabric GNI provider
+### Building SOS to use the libfabric GNI provider
 
 Use the following configure options to build SOS to use the libfabric GNI provider, with Cray XPMEM and Cray PMI:
 ```
@@ -41,19 +41,6 @@ Note that when enabling Slurm PMI, you may need to assure the appropriate librar
 ```
 $ export LD_LIBARARY_PATH=/usr/lib64/slurmpmi:$LD_LIBRARY_PATH
 ```
-
-If you get an error like this when `libsma` is being linked:
-
-```
-CC       runtime-pmi2.lo
-CCLD     libsma.la
-ld: cannot find -lalpsutil
-ld: cannot find -lalpslli
-ld: cannot find -lugni
-Makefile:577: recipe for target 'libsma.la' failed
-make[2]: *** [libsma.la] Error 1
-```
-this likely means that your libfabric needs to be rebuilt.  This can happen after an OS upgrade on the system.  Cray software installed in /opt/cray/... is sometimes de-installed during such upgrades, resulting in the libfabric.la file having out-of-date linking information for libtool.
 
 ### Testing the build
 
@@ -86,6 +73,20 @@ $ export PATH=<SOS_install_dir>/bin:$PATH
 Once SOS is in your path, you can use the compiler wrapper `oshcc` to compile your application and the launcher wrapper `oshrun` to run it.
 
 Additionally you can utilize `SMA_SYMMETRIC_HEAP_USE_HUGE_PAGES` when applicable 
+
+### Troubleshooting
+If you get an error like this when `libsma` is being linked:
+
+```
+CC       runtime-pmi2.lo
+CCLD     libsma.la
+ld: cannot find -lalpsutil
+ld: cannot find -lalpslli
+ld: cannot find -lugni
+Makefile:577: recipe for target 'libsma.la' failed
+make[2]: *** [libsma.la] Error 1
+```
+this likely means that your libfabric needs to be rebuilt.  This can happen after an OS upgrade on the system.  Cray software installed in /opt/cray/... is sometimes de-installed during such upgrades, resulting in the libfabric.la file having out-of-date linking information for libtool.
 
 
 ## Older notes (possibly obsolete): ##
