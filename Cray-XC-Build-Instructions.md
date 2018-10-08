@@ -33,7 +33,7 @@ $ export PMI_MAX_KVS_ENTRIES=10000000
 ```
 Note the maximum number of KVS entries may need to be increased depending on your job size.
 
-On the NERSC systems, one can optionally use Slurm PMI.  In which case, use the following configure options for SOS:
+On the NERSC systems, one can optionally use Slurm PMI.  In which case, include the following configure options for SOS:
 ```
 --with-pmi --with-pmi-libdir=/usr/lib64/slurmpmi --enable-pmi1
 ```
