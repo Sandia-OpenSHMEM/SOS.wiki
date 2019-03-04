@@ -16,7 +16,7 @@ https://github.com/intel/opa-psm2
 
 and configuring libfabric to build that source directory:
 ```
-$ ./configure --prefix=<libfabric_install_dir> --with-psm2-src=<path_to_opa-psm2_dir> --enable-psm2 ...
+$ ./configure --prefix=<libfabric_install_dir> --with-psm2-src=<path_to_opa-psm2_dir> ...
 ```
 You may also point to a previously-built opa-psm2 installation:
 ```
