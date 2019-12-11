@@ -4,7 +4,8 @@
 - [ ] Update SHMEM_MAJOR_VERSION and SHMEM_MINOR_VERSION in `mpp/shmem.h4.in` and `mpp/shmem.fh.in`.  These numbers must follow the rules defined in the OpenSHMEM specification.  In particular, they should correspond to the highest numbered version of the OpenSHMEM specification that is supported.
 
 ## Testing the Release
-- [ ] Test with latest release of libfabric, including sockets, PSM2, and GNI providers.
+- [ ] Test with latest release of libfabric, including sockets, PSM2, GNI, and verbs;ofi_rxm providers.
+- [ ] Test with c99 and c11 compilers (e.g. `-std=c99`)
 - [ ] Test with Portals 4 reference implementation (must be done on an InfiniBand cluster).
 - [ ] Test that the tarball produced by `make dist` can be used to successfully build SOS (a common error is that newly added files are not included in the distribution).
     - `$ make distcheck`
