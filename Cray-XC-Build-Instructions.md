@@ -12,7 +12,7 @@ $ ./configure --prefix=<libfabric_install_dir> --enable-gni --disable-verbs --di
 ```
 where `<libfabric_install_dir>` is an appropriate installation path.
 
-On the NERSC Cori and Edison systems, assure you have loaded the Cray-provided `PrgEnv-gnu` module.  The GNI provider requires C11 atomics, but the Intel compilers (at least up to 18.0.1) have [limited support for the atomic integer types](https://software.intel.com/en-us/forums/intel-c-compiler/topic/681815).
+On the NERSC Cori system, assure you have loaded the Cray-provided `PrgEnv-gnu` module.  The GNI provider requires C11 atomics, but the Intel compilers (at least up to 18.0.1) have [limited support for the atomic integer types](https://software.intel.com/en-us/forums/intel-c-compiler/topic/681815).
 
 ### Building SOS to use the libfabric GNI provider
 
@@ -50,7 +50,7 @@ To test your build on a Cray XC system using SLURM, use the following `$ make ch
 $ make check TEST_RUNNER="srun -n 2 -C haswell --exclusive"
 ```
 
-Testing SOS on Cori and Edison may be easier by building the unit tests on the login node, then reserving 1 or more interactive nodes, then running `make check` with the appropriate launcher:
+Testing SOS on Cori may be easier by building the unit tests on the login node, then reserving 1 or more interactive nodes, then running `make check` with the appropriate launcher:
 ```bash
 $ make check TESTS=  # (Build on the login node)
 $ salloc -N 2 -C haswell -t 00:30:00 -q debug  #(Reserve 2 interactive nodes)
