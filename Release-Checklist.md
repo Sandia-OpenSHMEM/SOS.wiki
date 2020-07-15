@@ -1,7 +1,7 @@
 ## Updating the Version Number
 - [ ] Update version number in `configure.ac`; format vX.Y.Z[suffix].  The X and Y numbers correspond to the highest numbered version of the OpenSHMEM specification that is supported by the release and the Y number starts at 0 and is incremented with each subsequent release.  The suffix is used to denote a pre-release and has the format [a-z]+[0-9]+; we have adopted a convention of starting with "1" rather than "0" for suffix numbering.  A suffix of "a" denotes an alpha release and "rc" denotes a release candidate.  The suffix should not be appended with a "-" as this causes problems for autoconf (e.g. v1.3.0-rc1 was a poor choice).  Examples of good version numbers: v1.4.0, v1.4.0a1, v1.4.0rc1.
 - [ ] Add entry to NEWS file for the new version.  Autoconf will check that the version numbers match and fail if the NEWS entry is missing.
-- [ ] Update SHMEM_MAJOR_VERSION and SHMEM_MINOR_VERSION in `mpp/shmem.h4.in` and `mpp/shmem.fh.in`.  These numbers must follow the rules defined in the OpenSHMEM specification.  In particular, they should correspond to the highest numbered version of the OpenSHMEM specification that is supported.
+- [ ] Update SHMEM_MAJOR_VERSION and SHMEM_MINOR_VERSION in `mpp/shmem-def.h.in` and `mpp/shmem.fh.in`.  These numbers must follow the rules defined in the OpenSHMEM specification.  In particular, they should correspond to the highest numbered version of the OpenSHMEM specification that is supported.
 
 ## Testing the Release
 - [ ] Test with latest release of libfabric, including sockets, PSM2, GNI, and verbs;ofi_rxm providers.
