@@ -13,6 +13,7 @@
     - `$ ./configure --with-ofi=$HOME/opt/libfabric --enable-pmi-simple`
     - `$ make dist (note this doesn't work on Neptune)`
     - `$ rpmbuild -ta ./sandia-openshmem-X.Y.Z.tar.gz --define "configargs --enable-pmi-simple --with-ofi=path-to-libfabric"`
+- [ ] Coverity check (optional - there may be many false positive warnings)
 
 ## Miscellaneous Tasks
 - [ ] Synchronize the external openshmem-org/sos-test repository and tag it with the corresponding version number.
