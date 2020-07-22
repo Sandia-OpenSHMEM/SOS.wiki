@@ -20,7 +20,7 @@ After downloading, the following commands should be run within the ```portals4``
 
 ```
 $ ./autogen.sh
-$ ./configure --prefix=$HOME/sos --with-ev=$HOME/sos --enable-transport-ib --enable-zero-mrs --disable-pmi-from-portals
+$ ./configure --prefix=$HOME/sos --with-ev=<libev install dir> --enable-transport-ib --enable-zero-mrs --disable-pmi-from-portals
 $ make
 $ make install
 ```
