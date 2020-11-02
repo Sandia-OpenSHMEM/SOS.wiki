@@ -26,7 +26,7 @@ $ ./configure --prefix=<libfabric_install_dir> --enable-psm2=<path_to_opa-psm2_i
 
 ### Building SOS to use the libfabric PSM2 provider
 
-Use the following configure options to build SOS to use the libfabric PSM2 provider:
+Use the following configure options to build SOS to use the libfabric PSM2 provider (with `--enable-thread-completion` and `--enable-manual-progress`):
 ```
 $ ./autogen.sh
 $ ./configure --prefix=<SOS_install_dir> --with-ofi=<libfabric_install_dir> --enable-pmi-simple --enable-thread-completion --enable-manual-progress
