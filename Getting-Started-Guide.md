@@ -1,0 +1,1 @@
+Placeholder - see https://github.com/kholland-intel/SOS/wiki/Getting-Started-Guide
