@@ -125,6 +125,27 @@ Some configurations (e.g. if configured with ```--with-cma```) appear to be inco
 
 If you’re running without ummunotify or KNEM, you’ll need to add the following env variable: PTL_DISABLE_MEM_REG_CACHE=1.  Note that this will negatively impact performance, but it will provide correctness on your system.
 
+# Troubleshooting MPI Interoperability Use-case
+
+While SOS allows OpenSHMEM routines to be used in conjunction with MPI routines in a hybrid MPI + OpenSHMEM program, the current supported usage mode is limited to using PMI-MPI only. To build and run such programs, users should use ```--enable-pmi-mpi``` with ```CC=mpicc``` during configuration. In addition to that, the program order must follow an MPI initialization followed by an OpenSHMEM initialization and an OpenSHMEM finalize followed by an MPI finalize. As an example, the following is a valid MPI + OpenSHMEM program to be built and run with SOS. Any other ordering of initialization and finalize routines may lead to undefined behavior.
+
+```
+#include <mpi.h>
+#include <shmem.h>
+...
+
+int main (int argc, char *argv[]) {
+  MPI_Init(argc, argv);
+  shmem_init();
+
+  // Other program code
+
+  shmem_finalize();
+  MPI_Finalize();
+  return 0;
+}
+```
+
 # Performance Troubleshooting
 
 Please refer to the [Performance Tuning](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Performance-Tuning) wiki page.
