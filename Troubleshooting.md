@@ -18,6 +18,10 @@ In Ubuntu, this can be done by running ```sudo sysctl kernel.yama.ptrace_scope=0
 
 SOS supports a number of different process manager configurations, check ```configure --help``` for details.
 
+**The process manager is not finding my binary**  
+
+The system’s processes do not assume that the binary is in the current working directory, therefore you must pass the path to the binary (rather than simply the binary’s name) as an argument to the process manager.
+
 **I'm seeing a failure in the global_exit test case.**
 
 SOS implements the ```shmem_global_exit()``` routine using the process manager's ```PMI_abort()``` functionality.  In older versions of Hydra, this was not implemented properly.  Please update to Hydra 3.2 or newer.
@@ -47,6 +51,13 @@ WARN:  ../../src/transport_ofi.c:1340: shmem_transport_ofi_ctx_init
        context bind/enable CNTR endpoint failed (No space left on device)
 ````
 Lowering the value of the environment variable SHMEM_OFI_STX_MAX fixes this issue.
+
+## Troubleshooting a socket provider
+
+**Experiencing issues with socket providers**  
+You may check which socket providers are available to you by invoking the “fi_info” tool, provided by the OFI libfabric libraries. This tool can be found in the bin directory within the SOS install area. It is convenient to set the environment PATH to the bin directory within the libfabric install area so that this tool can be invoked from anywhere without having to pass the full path: 
+  * An example of setting the environment PATH on bash: 
+  * `$ export PATH=<path-to-libfabric-install>/bin:$PATH`
 
 ## Troubleshooting the PSM2 provider
 
@@ -90,6 +101,11 @@ The following error message when initializing SOS in ```SHMEM_THREAD_MULTIPLE```
 [0000]        Transport init failed (-61)
 ```
 May occur because PSM2 provider supports the ```FI_THREAD_COMPLETION``` model instead of the default ```FI_THREAD_SAFE``` mode that is assumed by SOS.  To enable support for ```FI_THREAD_COMPLETION```, SOS must be configured with the ```--enable-thread-completion``` flag.
+
+**Missing dynamic libraries, such as psm_infinpath**  
+
+You may also want to disable the libtool-wrapper as it may interfere with the path to some of the dynamic libraries used by Sandia-OpenSHMEM (such as the infinipath library). This can be done by adding the following option to the Sandia-OpenSHMEM configuration:
+`--disable-libtool-wrapper`
 
 # Troubleshooting the Portals Build
 
