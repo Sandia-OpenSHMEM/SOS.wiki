@@ -28,11 +28,13 @@ $ make install
 * To enable only a specific provider (for example psm2): `--enable-direct=psm2`
 * One can check their providers by running: `$ fi_info` in the terminal once the SOS binaries are in the environment PATH. 
 
-### Download and Build the Hydra process manager 
-* SOS may work with other process launchers, but it is only tested with the [Hydra Process Manager](https://wiki.mpich.org/mpich/index.php/Using_the_Hydra_Process_Manager). 
-* [https://www.mpich.org/downloads/](https://www.mpich.org/downloads/) 
-* Download the most recent stable release of hydra. 
-* After unzipping, steps on how to build can be found in the [OFI Build Instructions](https://github.com/Sandia-OpenSHMEM/SOS/wiki/OFI-Build-Instructions). 
+### Download/Build a Compatible Process Launcher 
+* Users will need a compatible process launcher in order to run an OpenSHMEM program.
+* The script that SOS uses to run OpenSHMEM programs, `oshrun`, picks up up the following launchers in this order of preference: `yod`, `mpirun`, `mpiexec`, and `srun`.
+* SOS may work with other process launchers, but it only tests/guarantees compatibility with the [Hydra Process Manager](https://wiki.mpich.org/mpich/index.php/Using_the_Hydra_Process_Manager) (i.e. `mpirun` and `mpiexec`). 
+  * [https://www.mpich.org/downloads/](https://www.mpich.org/downloads/) 
+  * Download the most recent stable release of hydra. 
+  * After unzipping, steps on how to build can be found in the [OFI Build Instructions](https://github.com/Sandia-OpenSHMEM/SOS/wiki/OFI-Build-Instructions). 
 
 ### Build and install SOS 
 * Follow the instructions for Building Sandia-OpenSHMEM in the [OFI Build Instructions](https://github.com/Sandia-OpenSHMEM/SOS/wiki/OFI-Build-Instructions). 
@@ -76,7 +78,11 @@ $ make install
     * `$ oshrun -n 10 ./hello`
     * where `10` is the number of processes to launch, and
     * `./hello` is the path to the binary which will be executed
-* The `oshrun` binary can be found in the bin directory within the SOS install area. This executable also invokes the hydra process manager whose binaries are in the bin directory within the hydra install area. It is convenient to set the environment `PATH` to these directories so that the executables can be invoked from anywhere without having to pass the full path. 
+* The `oshrun` binary can be found in the bin directory within the SOS install area. 
+  * When invoking this script, it will pick up up the following launchers in this order of preference: `yod`, `mpirun`, `mpiexec`, and `srun`. 
+  * This implementation only tests/guarantees compatibility with the [Hydra Process Manager](https://wiki.mpich.org/mpich/index.php/Using_the_Hydra_Process_Manager) (i.e. `mpirun` and `mpiexec`). 
+    * Refer to the [Download/Build a Compatible Process Launcher](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Getting-Started-Guide/_edit#downloadbuild-a-compatible-process-launcher) section of this guide for steps on how to build the Hydra binaries.
+* It is convenient to set the environment `PATH` to the directories where `oshrun` and the process launcher binaries are installed so that the executables can be invoked from anywhere without having to pass the full path. 
   * An example of setting the environment `PATH` on bash: 
     * `$ export PATH=<path-to-SOS-install>/bin:<path-to-hydra-install>/bin:$PATH`
 
@@ -104,7 +110,7 @@ int main(int argc, char* argv[], char *envp[])
     */
     me = shmem_my_pe();
 
-    printf("Hello World from %d of %d\n",me,myshmem_n_pes);
+    printf("Hello World from %d of %d\n", me, myshmem_n_pes);
 
     shmem_finalize();
 
@@ -193,7 +199,7 @@ int main(int argc, char* argv[], char *envp[])
 
         double approx_pi = 4.0*inside/(double)total;
 
-        printf("Pi from %llu points on %d PEs: %lf\n",total,myshmem_n_pes,approx_pi);
+        printf("Pi from %llu points on %d PEs: %lf\n", total, myshmem_n_pes, approx_pi);
     }
 
     shmem_finalize();
@@ -217,16 +223,3 @@ Pi from 100000 points on 10 PEs: 3.147560
 ### Pi Reduction Example
 * As an exercise, update the Pi example to replace the second for loop with an OpenSHMEM sum reduction routine (section 9.9.9 in the [OpenSHMEM Specification v1.5](http://openshmem.org/site/sites/default/site_files/OpenSHMEM-1.5.pdf)) to accumulate the `inside` and `total` values.  
 * Note: The solution to this exercise can be found in pi_reduce.c example in the examples directory.
-
-## Troubleshooting
-**The process manager is not finding my binary**  
-The system’s processes do not assume that the binary is in the current working directory, therefore you must pass the path to the binary (rather than simply the binary’s name) as an argument to oshrun.
-
-**Missing dynamic libraries, such as psm_infinpath**  
-You may also want to disable the libtool-wrapper as it may interfere with the path to some of the dynamic libraries used by Sandia-OpenSHMEM (such as the infinipath library). This can be done by adding the following option to the Sandia-OpenSHMEM configuration:
-`--disable-libtool-wrapper`
-
-**Experiencing issues with socket providers**  
-You may check which socket providers are available to you by invoking the “fi_info” tool, provided by the OFI libfabric libraries. This tool can be found in the bin directory within the SOS install area. It is convenient to set the environment PATH to the bin directory within the libfabric install area so that this tool can be invoked from anywhere without having to pass the full path: 
-  * An example of setting the environment PATH on bash: 
-  * `$ export PATH=<path-to-libfabric-install>/bin:$PATH`
