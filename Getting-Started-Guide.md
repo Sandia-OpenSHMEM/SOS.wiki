@@ -31,7 +31,7 @@ $ make install
 ### Download/Build a Compatible Process Launcher 
 * Users will need a compatible process launcher in order to run an OpenSHMEM program.
 * The script that SOS uses to run OpenSHMEM programs, `oshrun`, picks up up the following launchers in this order of preference: `yod`, `mpirun`, `mpiexec`, and `srun`.
-* SOS may work with other process launchers, but it only tests/guarantees compatibility with the [Hydra Process Manager](https://wiki.mpich.org/mpich/index.php/Using_the_Hydra_Process_Manager) (i.e. `mpirun` and `mpiexec`). 
+* SOS may work with other process launchers, but it only tests/guarantees compatibility with the [Hydra Process Manager](https://wiki.mpich.org/mpich/index.php/Using_the_Hydra_Process_Manager) (e.g. `mpirun` and `mpiexec`). 
   * [https://www.mpich.org/downloads/](https://www.mpich.org/downloads/) 
   * Download the most recent stable release of hydra. 
   * After unzipping, steps on how to build can be found in the [OFI Build Instructions](https://github.com/Sandia-OpenSHMEM/SOS/wiki/OFI-Build-Instructions). 
@@ -80,7 +80,7 @@ $ make install
     * `./hello` is the path to the binary which will be executed
 * The `oshrun` binary can be found in the bin directory within the SOS install area. 
   * When invoking this script, it will pick up up the following launchers in this order of preference: `yod`, `mpirun`, `mpiexec`, and `srun`. 
-  * This implementation only tests/guarantees compatibility with the [Hydra Process Manager](https://wiki.mpich.org/mpich/index.php/Using_the_Hydra_Process_Manager) (i.e. `mpirun` and `mpiexec`). 
+  * This implementation only tests/guarantees compatibility with the [Hydra Process Manager](https://wiki.mpich.org/mpich/index.php/Using_the_Hydra_Process_Manager) (e.g. `mpirun` and `mpiexec`). 
     * Refer to the [Download/Build a Compatible Process Launcher](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Getting-Started-Guide/_edit#downloadbuild-a-compatible-process-launcher) section of this guide for steps on how to build the Hydra binaries.
 * It is convenient to set the environment `PATH` to the directories where `oshrun` and the process launcher binaries are installed so that the executables can be invoked from anywhere without having to pass the full path. 
   * An example of setting the environment `PATH` on bash: 
