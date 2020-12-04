@@ -18,8 +18,8 @@ $ make install
 * The configure options required for building can be found under the subheadings for how to SOS and each of its dependencies. 
 
 ### Clone Sandia-OpenSHMEM Repository 
-* [https://github.com/Sandia-OpenSHMEM/SOS](https://github.com/Sandia-OpenSHMEM/SOS) 
-* `$ git clone https://github.com/Sandia-OpenSHMEM/SOS.git`
+To clone Sandia OpenSHMEM, 
+`$ git clone https://github.com/Sandia-OpenSHMEM/SOS.git`
 
 ### Clone and Build OFI Libfabric 
 * [https://github.com/ofiwg/libfabric](https://github.com/ofiwg/libfabric) 
