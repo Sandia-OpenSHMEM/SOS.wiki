@@ -19,7 +19,9 @@ $ make install
 
 ### Clone Sandia-OpenSHMEM Repository 
 To clone Sandia OpenSHMEM, 
-```$ git clone https://github.com/Sandia-OpenSHMEM/SOS.git```
+```
+$ git clone https://github.com/Sandia-OpenSHMEM/SOS.git
+```
 
 ### Clone and Build OFI Libfabric 
 * [https://github.com/ofiwg/libfabric](https://github.com/ofiwg/libfabric) 
