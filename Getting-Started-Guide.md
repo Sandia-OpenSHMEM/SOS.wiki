@@ -19,6 +19,7 @@ $ make install
 
 ### Clone Sandia-OpenSHMEM Repository 
 The Sandia OpenSHMEM repository is located here: [https://github.com/Sandia-OpenSHMEM/SOS](https://github.com/Sandia-OpenSHMEM/SOS).
+
 To clone it: 
 ```
 $ git clone https://github.com/Sandia-OpenSHMEM/SOS.git
