@@ -3,7 +3,7 @@
 
 * This project utilizes the [GNU Autotools](https://www.gnu.org/software/automake/manual/html_node/Autotools-Introduction.html) build system to generate SOS’s Makefiles, and which will determine where the installation files are built.  
   * If you are downloading a [release](https://github.com/Sandia-OpenSHMEM/SOS/releases), the configure file which generates the Makefiles will already be available. 
-  * If you’re [cloning the SOS source code](https://github.com/Sandia-OpenSHMEM/SOS) you’ll need to generate a configure script using Autotools: 
+  * If you’re [cloning the SOS source code](https://github.com/Sandia-OpenSHMEM/SOS#building) you’ll need to generate a configure script using Autotools: 
     * The GNU Autotools packages can be installed with the Linux package manager. For example, on Ubuntu this can be done by executing the following 
     command: `$ apt install automake autoconf libtool`
 * To maintain a more organized build area, it may be useful to maintain a separate build and install directory. Here are the steps to do so for each of the three libraries you must build: 
