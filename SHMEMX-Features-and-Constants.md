@@ -1,1 +1,1 @@
-TODO: document `SHMEMX_MALLOC_NO_BARRIER`
+`SHMEMX_MALLOC_NO_BARRIER` - This is a hint for `shmem_malloc_with_hints` which provides users with a way to bypass the barrier that occurs from within a `shmem_malloc`. This hint was targeted as an optimization for applications that have successive shmem_malloc calls where a barrier between each call may be unnecessary and expensive. OpenSHMEM still requires a barrier between memory allocation and symmetric data manipulation so the final memory allocation should be a regular `shmem_malloc` call which will include the barrier.  
