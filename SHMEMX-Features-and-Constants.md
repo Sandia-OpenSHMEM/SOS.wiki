@@ -1,0 +1,1 @@
+TODO: document `SHMEMX_MALLOC_NO_BARRIER`
