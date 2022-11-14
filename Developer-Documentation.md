@@ -46,3 +46,8 @@ Within the SOS code, the value of the environment variable can be retrieved thro
 The environment variable management code is implemented using the C preprocessor.  We first define the ```SHMEM_INTERNAL_ENV_DEF``` macro, next include the ```shmem_env_defs.h``` header, and then undefine the macro.  And voila, a whole bunch of code is generated.
 
 For details on kinds and categories, refer to ```src/shmem_env.h```.  Defining new kinds involves defining the C type, printf format, and parsing routines.  Defining new categories will require updating code that traverses the params by category (e.g. ```shmem_internal_print_env```).
+
+## Copyright Notices for New Contributions
+
+When new development work requires a copyright notice, please include the notice as a comment at the top of all files that include the copyrighted material.  Additionally, please include the notice in the LICENSE file.  SOS is provided by a BSD style licenses, and other licenses (such as GPL or other copyleft variants) may not be approved due to legal complications.
+
