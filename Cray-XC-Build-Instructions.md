@@ -8,7 +8,7 @@ The OFI build is the easiest and most portable way to build SOS for Cray XC syst
 
 Libfabric may be setup to use the GNI provider via the following configuration (as of libfabric v1.6.1):
 ```
-$ ./configure --prefix=<libfabric_install_dir> --enable-gni --disable-verbs --disable-sockets --disable-udp --disable-psm --disable-tcp
+$ ./configure --prefix=<libfabric_install_dir> --enable-gni --disable-verbs --disable-sockets --disable-udp --disable-psm --disable-tcp --disable-efa
 ```
 where `<libfabric_install_dir>` is an appropriate installation path.
 
