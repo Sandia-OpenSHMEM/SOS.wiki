@@ -29,7 +29,7 @@ $ git clone https://github.com/Sandia-OpenSHMEM/SOS.git
 * [https://github.com/ofiwg/libfabric](https://github.com/ofiwg/libfabric) 
 * `$ git clone https://github.com/ofiwg/libfabric.git`
 * If using Intel® Omni Path, follow the steps in the [Intel Omni Path 100 (PSM2) Build Instructions](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Intel%C2%AE-Omni-Path-100-(PSM2)-Build-Instructions) wiki on building OFI libfabric: 
-* To enable only a specific provider (for example psm2): `--enable-direct=psm2`
+* It may be required to disable providers that will not be utilized in a given configuration (for example to disable the efa provider): `--disable-efa`
 * One can check their providers by running: `$ fi_info` in the terminal once the SOS binaries are in the environment PATH. 
 
 ### Download/Build a Compatible Process Launcher 
