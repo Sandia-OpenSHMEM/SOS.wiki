@@ -6,7 +6,7 @@
   * If you’re [cloning the SOS source code](https://github.com/Sandia-OpenSHMEM/SOS#building) you’ll need to generate a configure script using Autotools: 
     * The GNU Autotools packages can be installed with the Linux package manager. For example, on Ubuntu this can be done by executing the following 
     command: `$ apt install automake autoconf libtool`
-* To maintain a more organized build area, it may be useful to maintain a separate build and install directory. Here are the steps to do so for each of the three libraries you must build: 
+* To maintain a more organized build area, it may be useful to create a separate build and install directory. Here are the steps to do so for each of the three libraries you must build: 
 ```
 $ cd <top-level-of-repo>
 $ mkdir build install
