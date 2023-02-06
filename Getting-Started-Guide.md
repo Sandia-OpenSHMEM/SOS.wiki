@@ -15,7 +15,7 @@ $ ../configure --prefix=<path-to-install-dir> …<other-options>…
 $ make
 $ make install
 ```
-* The configure options required for building can be found under the subheadings for how to SOS and each of its dependencies. 
+* The configure options required for building can be found under the subheadings for how to build SOS and each of its dependencies. 
 
 ### Clone Sandia-OpenSHMEM Repository 
 The Sandia OpenSHMEM repository is located here: [https://github.com/Sandia-OpenSHMEM/SOS](https://github.com/Sandia-OpenSHMEM/SOS).
