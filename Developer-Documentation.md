@@ -51,3 +51,11 @@ For details on kinds and categories, refer to ```src/shmem_env.h```.  Defining n
 
 When new development work requires a copyright notice, please include the notice as a comment at the top of all files that include the copyrighted material.  Additionally, please include the notice towards the top of the LICENSE file.  SOS is provided by a BSD style licenses, and other licenses (such as GPL or other copyleft variants) may not be approved due to legal complications.
 
+## Developer instructions for renaming "master" branch to "main"
+On Feb 8, 2023, SOS renamed the default git branch from "master" to "main". Developers can update their local repositories accordingly with these commands:
+```
+git branch -m master main
+git fetch origin
+git branch -u origin/main main
+git remote set-head origin -a
+```
