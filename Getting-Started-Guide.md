@@ -3,10 +3,10 @@
 
 * This project utilizes the [GNU Autotools](https://www.gnu.org/software/automake/manual/html_node/Autotools-Introduction.html) build system to generate SOS’s Makefiles, and which will determine where the installation files are built.  
   * If you are downloading a [release](https://github.com/Sandia-OpenSHMEM/SOS/releases), the configure file which generates the Makefiles will already be available. 
-  * If you’re [cloning SOS](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Getting-Started-Guide/_edit#clone-sandia-openshmem-repository) you’ll need to generate a configure script using Autotools: 
+  * If you’re [cloning the SOS source code](https://github.com/Sandia-OpenSHMEM/SOS#building) you’ll need to generate a configure script using Autotools: 
     * The GNU Autotools packages can be installed with the Linux package manager. For example, on Ubuntu this can be done by executing the following 
     command: `$ apt install automake autoconf libtool`
-* To maintain a more organized build area, it may be useful to maintain a separate build and install directory. Here are the steps to do so for each of the three libraries you must build: 
+* To maintain a more organized build area, it may be useful to create a separate build and install directory. Here are the steps to do so for each of the three libraries you must build: 
 ```
 $ cd <top-level-of-repo>
 $ mkdir build install
@@ -15,23 +15,27 @@ $ ../configure --prefix=<path-to-install-dir> …<other-options>…
 $ make
 $ make install
 ```
-* The configure options required for building can be found under the subheadings for how to SOS and each of its dependencies. 
+* The configure options required for building can be found under the subheadings for how to build SOS and each of its dependencies. 
 
 ### Clone Sandia-OpenSHMEM Repository 
-* [https://github.com/Sandia-OpenSHMEM/SOS](https://github.com/Sandia-OpenSHMEM/SOS) 
-* `$ git clone https://github.com/Sandia-OpenSHMEM/SOS.git`
+The Sandia OpenSHMEM repository is located here: [https://github.com/Sandia-OpenSHMEM/SOS](https://github.com/Sandia-OpenSHMEM/SOS).
+
+To clone it: 
+```
+$ git clone https://github.com/Sandia-OpenSHMEM/SOS.git
+```
 
 ### Clone and Build OFI Libfabric 
 * [https://github.com/ofiwg/libfabric](https://github.com/ofiwg/libfabric) 
 * `$ git clone https://github.com/ofiwg/libfabric.git`
 * If using Intel® Omni Path, follow the steps in the [Intel Omni Path 100 (PSM2) Build Instructions](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Intel%C2%AE-Omni-Path-100-(PSM2)-Build-Instructions) wiki on building OFI libfabric: 
-* To enable only a specific provider (for example psm2): `--enable-direct=psm2`
+* It may be required to disable providers that will not be utilized in a given configuration (for example to disable the efa provider): `--disable-efa`
 * One can check their providers by running: `$ fi_info` in the terminal once the SOS binaries are in the environment PATH. 
 
 ### Download/Build a Compatible Process Launcher 
 * Users will need a compatible process launcher in order to run an OpenSHMEM program.
 * The script that SOS uses to run OpenSHMEM programs, `oshrun`, picks up up the following launchers in this order of preference: `yod`, `mpirun`, `mpiexec`, and `srun`.
-* SOS may work with other process launchers, but it only tests/guarantees compatibility with the [Hydra Process Manager](https://wiki.mpich.org/mpich/index.php/Using_the_Hydra_Process_Manager) (i.e. `mpirun` and `mpiexec`). 
+* SOS may work with other process launchers, but it only tests/guarantees compatibility with the [Hydra Process Manager](https://wiki.mpich.org/mpich/index.php/Using_the_Hydra_Process_Manager) (e.g. `mpirun` and `mpiexec`). 
   * [https://www.mpich.org/downloads/](https://www.mpich.org/downloads/) 
   * Download the most recent stable release of hydra. 
   * After unzipping, steps on how to build can be found in the [OFI Build Instructions](https://github.com/Sandia-OpenSHMEM/SOS/wiki/OFI-Build-Instructions). 
@@ -80,7 +84,7 @@ $ make install
     * `./hello` is the path to the binary which will be executed
 * The `oshrun` binary can be found in the bin directory within the SOS install area. 
   * When invoking this script, it will pick up up the following launchers in this order of preference: `yod`, `mpirun`, `mpiexec`, and `srun`. 
-  * This implementation only tests/guarantees compatibility with the [Hydra Process Manager](https://wiki.mpich.org/mpich/index.php/Using_the_Hydra_Process_Manager) (i.e. `mpirun` and `mpiexec`). 
+  * This implementation only tests/guarantees compatibility with the [Hydra Process Manager](https://wiki.mpich.org/mpich/index.php/Using_the_Hydra_Process_Manager) (e.g. `mpirun` and `mpiexec`). 
     * Refer to the [Download/Build a Compatible Process Launcher](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Getting-Started-Guide/_edit#downloadbuild-a-compatible-process-launcher) section of this guide for steps on how to build the Hydra binaries.
 * It is convenient to set the environment `PATH` to the directories where `oshrun` and the process launcher binaries are installed so that the executables can be invoked from anywhere without having to pass the full path. 
   * An example of setting the environment `PATH` on bash: 
