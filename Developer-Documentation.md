@@ -78,13 +78,13 @@ Affected developers may also want to rename the "master" branch on their downstr
 1. _Reviewers Check the PR_: The designated reviewers will review your pull request for any issues or required changes.
 1. _Make Requested Changes_: If changes are requested, make them in your local branch, commit them, and push the updates to your branch on GitHub.
 1. _Re-request Reviews_: After making changes, re-request reviews from the approvers by clicking on the re-review button next to their names in the 'Reviewers' section.
-1. _Approval by Reviewers_: Each reviewer will provide feedback or approve the pull request. You need at least two approvals for the PR to be eligible for merging.
-1. _Ensure CI Checks Pass_: Examine the "Checks" section for errors coming from the SOS continuous integration (CI) workflow and ensure everything passes. If they fail, fix the issues and push the updates.
+1. _Approval by Reviewers_: Each reviewer will provide feedback or approve the pull request. _**You need at least two approvals for the PR to be eligible for merging**_.
+1. _Ensure CI Checks Pass_: Examine the 'Checks' section for errors coming from the SOS continuous integration (CI) workflow and ensure everything passes. If they fail, fix the issues and push the updates.
 
 ### Finalizing the Pull Request
 
-1. _Additional Approvals for Changes_: If you've made changes after initial approvals, you need at least one more approval from the reviewers to ensure the changes are also reviewed.
-1. _Merge the PR_: Once you have the required approvals and all checks pass, the PR can be merged into the `main' branch. This can be done by you, a repository maintainer (@davidozog/@wrrobin), or someone with merge permissions.
+1. _Additional Approvals for Changes_: If you've made changes after initial approvals, you need at least one _**additional**_ approval from the reviewers to ensure the changes are also reviewed.
+1. _Merge the PR_: Once you have the required approvals and all checks pass, the PR can be merged into the `main` branch. This can be done by you, a repository maintainer (@davidozog/@wrrobin), or someone with merge permissions.
 1. _Delete the Branch_: After the merge, you can delete the feature branch from your fork if it's no longer needed.
 
 ### Notes
