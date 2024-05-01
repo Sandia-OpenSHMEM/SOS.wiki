@@ -60,3 +60,34 @@ git branch -u origin/main main
 git remote set-head origin -a
 ```
 Affected developers may also want to rename the "master" branch on their downstream forks of SOS to "main" within the branch settings.
+
+## Pull Request Procedures
+
+### Initial Pull Request Creation
+
+1. [Fork the Repository](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo): Start by forking the SOS Github repository to your personal account or to an organization where you have permission to create repositories.
+1. _Clone Your Fork_: Clone your fork to your local machine, for example using `git clone`.
+1. _Create a New Branch_: Create a new branch for your changes, for example with `git checkout -b your-branch-name`.
+1. _Make and Commit Changes_: Make the necessary changes in your local repository and commit with meaningful commit messages, for example using `git commit -m 'Your commit message'`.  Please follow [best practices for Git commit messages](https://www.baeldung.com/ops/git-commit-messages).
+1. _Push to Your Fork_: Push your branch and changes to your fork on GitHub, for example with `git push origin your-branch-name`.
+1. _Open a Pull Request (PR)_: Go to your repository on GitHub, and you'll see a prompt to open a pull request. Click on 'New Pull Request', choose your branch, and fill in the PR details.
+1. _Request Reviews_: After submitting the PR, request reviews from by either mentioning them in a comment or using the 'Reviewers' section on the right.
+
+### Review and Approval Process
+
+1. _Reviewers Check the PR_: The designated reviewers will review your pull request for any issues or required changes.
+1. _Make Requested Changes_: If changes are requested, make them in your local branch, commit them, and push the updates to your branch on GitHub.
+1. _Re-request Reviews_: After making changes, re-request reviews from the approvers by clicking on the re-review button next to their names in the 'Reviewers' section.
+1. _Approval by Reviewers_: Each reviewer will provide feedback or approve the pull request. You need at least two approvals for the PR to be eligible for merging.
+1. _Ensure CI Checks Pass_: Examine the "Checks" section for errors coming from the SOS continuous integration (CI) workflow and ensure everything passes. If they fail, fix the issues and push the updates.
+
+### Finalizing the Pull Request
+
+1. _Additional Approvals for Changes_: If you've made changes after initial approvals, you need at least one more approval from the reviewers to ensure the changes are also reviewed.
+1. _Merge the PR_: Once you have the required approvals and all checks pass, the PR can be merged into the base branch. This can be done by you, the repository maintainer (@davidozog/@wrrobin), or someone with merge permissions.
+1. _Delete the Branch_: After the merge, you can delete the feature branch from your fork if it's no longer needed.
+
+### Notes
+*. Always sync your fork with the original repository before starting work to ensure you're working with the latest code.
+*. While SOS does not define any explicit C/C++ coding style requirements, please keep the style consistent with existing code.  SOS tends to follow the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html).
+*. If an SOS PR requires changes to the [tests-sos](https://github.com/openshmem-org/tests-sos) test suite, then open a _separate_ PR on the tests-sos repository and update the `.gitmodules` file to test against the branch on the tests-sos PR.  After concluding the PR process (as defined in this document), then update the SOS PR to point to the `main` branch of tests-sos and continue the PR procedure.
