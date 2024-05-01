@@ -84,10 +84,10 @@ Affected developers may also want to rename the "master" branch on their downstr
 ### Finalizing the Pull Request
 
 1. _Additional Approvals for Changes_: If you've made changes after initial approvals, you need at least one more approval from the reviewers to ensure the changes are also reviewed.
-1. _Merge the PR_: Once you have the required approvals and all checks pass, the PR can be merged into the base branch. This can be done by you, the repository maintainer (@davidozog/@wrrobin), or someone with merge permissions.
+1. _Merge the PR_: Once you have the required approvals and all checks pass, the PR can be merged into the `main' branch. This can be done by you, a repository maintainer (@davidozog/@wrrobin), or someone with merge permissions.
 1. _Delete the Branch_: After the merge, you can delete the feature branch from your fork if it's no longer needed.
 
 ### Notes
-*. Always sync your fork with the original repository before starting work to ensure you're working with the latest code.
-*. While SOS does not define any explicit C/C++ coding style requirements, please keep the style consistent with existing code.  SOS tends to follow the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html).
-*. If an SOS PR requires changes to the [tests-sos](https://github.com/openshmem-org/tests-sos) test suite, then open a _separate_ PR on the tests-sos repository and update the `.gitmodules` file to test against the branch on the tests-sos PR.  After concluding the PR process (as defined in this document), then update the SOS PR to point to the `main` branch of tests-sos and continue the PR procedure.
+* Always sync your fork with the original repository before starting work to ensure you're working with the latest code.
+* While SOS does not define any explicit C/C++ coding style requirements, please keep the style consistent with existing code.  SOS tends to follow the [Google C++ Style Guide](https://google.github.io/styleguide/cppguide.html).
+* If an SOS PR requires changes to the [tests-sos](https://github.com/openshmem-org/tests-sos) test suite, then open a _separate_ PR on the tests-sos repository and update the `.gitmodules` file to test against the branch on the tests-sos PR.  After concluding the PR process (as defined in this document), then update the SOS PR to point to the `main` branch of tests-sos and continue the PR procedure.
