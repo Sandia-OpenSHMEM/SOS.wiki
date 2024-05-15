@@ -17,6 +17,7 @@
 - [ ] Travis only checks `--with-ofi --with-cma --enable-error-checking --enable-profiling --enable-ofi-mr=basic --enable-av-map --enable-remote-virtual-addressing --enable-pmi-simple` but we are consistently low on credits.  It may be best to check it (and CMA in general) manually.
 - [ ] Check tests with `--enable-lengthy-tests`
 - [ ] Check non-gcc compilers (esp., Intel's oneAPI icx/icpx)
+- [ ] Check scripts/docker works...
 - [ ] Test with Portals 4 reference implementation (must be done on an InfiniBand cluster).
 
 ## Miscellaneous Tasks
