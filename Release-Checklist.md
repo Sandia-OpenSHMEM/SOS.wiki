@@ -6,7 +6,6 @@
 ## Testing the Release
 - [ ] Test with latest release of libfabric, including sockets, PSM2, PSM3, OPX, CXI, and verbs;ofi_rxm providers.
 - [ ] Test with c99 and c11 compilers (e.g. `-std=c99`)
-- [ ] Test with Portals 4 reference implementation (must be done on an InfiniBand cluster).
 - [ ] Test that the tarball produced by `make dist` can be used to successfully build SOS (a common error is that newly added files are not included in the distribution).
     - `$ make distcheck`
 - [ ] Test the RPM package build:
@@ -18,6 +17,7 @@
 - [ ] Travis only checks `--with-ofi --with-cma --enable-error-checking --enable-profiling --enable-ofi-mr=basic --enable-av-map --enable-remote-virtual-addressing --enable-pmi-simple` but we are consistently low on credits.  It may be best to check it (and CMA in general) manually.
 - [ ] Check tests with `--enable-lengthy-tests`
 - [ ] Check non-gcc compilers (esp., Intel's oneAPI icx/icpx)
+- [ ] Test with Portals 4 reference implementation (must be done on an InfiniBand cluster).
 
 ## Miscellaneous Tasks
 - [ ] Create a new release package on Github using previous releases as a template.
