@@ -13,7 +13,7 @@
     - `$ make dist (note this doesn't work on Neptune)`
     - `$ rpmbuild -ta ./sandia-openshmem-X.Y.Z.tar.gz --define "configargs --enable-pmi-simple --with-ofi=path-to-libfabric"`
 - [ ] Coverity check (optional - there may be many false positive warnings)
-- [ ] Check that all new profiling symbols (`pshmem`) are included in SOS
+- [ ] Check that all new profiling symbols (`pshmem`) are included in SOS (see [pshmem_symbol_check.sh](https://github.com/Sandia-OpenSHMEM/SOS/blob/main/scripts/pshmem_symbol_check.sh))
 - [ ] Travis only checks `--with-ofi --with-cma --enable-error-checking --enable-profiling --enable-ofi-mr=basic --enable-av-map --enable-remote-virtual-addressing --enable-pmi-simple` but we are consistently low on credits.  It may be best to check it (and CMA in general) manually.
 - [ ] Check tests with `--enable-lengthy-tests`
 - [ ] Check non-gcc compilers (esp., Intel's oneAPI icx/icpx)
