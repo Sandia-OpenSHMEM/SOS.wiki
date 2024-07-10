@@ -13,7 +13,7 @@ where `<libfabric_install_dir>` is an appropriate installation path (the `--disa
 The following configure options must be utilized to build SOS with the OPX libfabric provider                                                                                                         
 
 ```                                                                                                                                                                                                   $ ./autogen.sh
-$ ./configure --prefix=<SOS_install_dir> --with-ofi=<libfabric_install_dir> --enable-pmi-simple --enable-av-map --enable-hard-polling --enable-completion-polling --enable-thread-completion --enable-error-checking --enable-manual-progress
+$ ./configure --enable-pmi-simple --enable-av-map --enable-completion-polling --enable-thread-completion --enable-error-checking --enable-hard-polling --disable-rpath --prefix=<SOS_install_dir> --with-ofi=<libfabric_install_dir> --enable-manual-progress
 $ make
 $ make install
 ```                                                                                                                                                                                                   
@@ -25,6 +25,14 @@ The SOS build should be added to your path.  If you used the build instructions 
 ```
 $ export PATH=<SOS_install_dir>/bin:$PATH
 ```
+
+Users **must** utilize the following environment variables to successfully run SOS with OPX
+```
+$ FI_OPX_VERSION=1 FI_OPX_UUID=$RANDOM SHMEM_OFI_PROVIDER=opx SHMEM_OFI_STX_MAX=0 OMP_NUM_THREADS=1
+```
+
+The `OMP_NUM_THREADS` can be adjusted, but be aware that SOS will utilize 2 contexts per endpoint created, so launching additional threads can easily cause resource exhaustion.
+
 Once SOS is in your path, you can use the compiler wrapper `oshcc` to compile your application and the launcher wrapper `oshrun` to run it.  Please assure you have a compatible launcher, such as [Hydra 3.2 or newer](http://www.mpich.org/downloads/).
 
 ### Troubleshooting
