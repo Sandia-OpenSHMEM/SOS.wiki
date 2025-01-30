@@ -22,6 +22,7 @@
 
 ## Miscellaneous Tasks
 - [ ] Create a new release package on Github using previous releases as a template.
+- [ ] Test the tarball itself after release.
 - [ ] Synchronize the external openshmem-org/tests-sos repository and tag it with the corresponding version number.
 - [ ] Update the `configure.ac` version number in `openshmem-org/tests-sos`
 - [ ] (Post release) synchronize upstream dependencies if necessary (OMPI configury, PMI-simple, dlmalloc, uthash, etc.) 
