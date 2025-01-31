@@ -16,6 +16,13 @@ $ make
 $ make install
 ```
 
+Depending on the network, you may need to configure libfabric with a custom configuration for the underlying provider.  The following SOS Wiki pages include specific instructions to configure libfabric and SOS for use with particular networks and their recommended providers:
+
+1. [Cornelis-Omni-Path-Express (OPX provider)](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Cornelis-Omni-Path-Express-build-instructions)
+2. [Cray Slingshot (CXI provider)](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Slingshot-(CXI)-Build-Instructions)
+3. [InfiniBand or RoCE (verbs;ofi_rxm provider)](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Verbs-Build-Instructions)
+4. [Intel Omni-Path 100 (PSM2 provider)](https://github.com/Sandia-OpenSHMEM/SOS/wiki/Intel%C2%AE-Omni-Path-100-(PSM2)-Build-Instructions)
+
 ### Building Sandia OpenSHMEM
 
 The following sequence of steps is suitable for most users.  Please refer to the README file or run ```./configure --help``` for a complete listing of build options.
