@@ -25,5 +25,7 @@
 - [ ] Sanity test (i.e., `make check`) the tarball package _itself_ after release.
 - [ ] Synchronize the external openshmem-org/tests-sos repository and tag it with the corresponding version number.
 - [ ] Update the `configure.ac` version number in `openshmem-org/tests-sos`
+- [ ] Assure the Spack [`sos`](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/sos/package.py) and [`tests-sos`](https://github.com/spack/spack/blob/develop/var/spack/repos/builtin/packages/tests-sos/package.py) packages build and run correctly.
+- [ ] (Post release) Assure the Spack `sos` and `tests-sos` packages are up-to-date with the latest version.
 - [ ] (Post release) synchronize upstream dependencies if necessary (OMPI configury, PMI-simple, dlmalloc, uthash, etc.) 
 - [ ] (Post release) Update `SOS_VERSION` in `scripts/simple-build-ofi.sh`.  Must be done only after the release is tagged.
