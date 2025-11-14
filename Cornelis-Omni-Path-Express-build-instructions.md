@@ -13,7 +13,7 @@ where `<libfabric_install_dir>` is an appropriate installation path (the `--disa
 The following configure options must be utilized to build SOS with the OPX libfabric provider                                                                                                         
 
 ```                                                                                                                                                                                                   $ ./autogen.sh
-$ ./configure --enable-pmi-simple --enable-av-map --enable-completion-polling --enable-thread-completion --enable-hard-polling --disable-rpath --prefix=<SOS_install_dir> --with-ofi=<libfabric_install_dir> --enable-manual-progress
+$ ./configure --enable-pmi-simple --enable-av-map --enable-completion-polling --enable-thread-completion --enable-hard-polling --disable-rpath --prefix=<SOS_install_dir> --with-ofi=<libfabric_install_dir> --enable-manual-progress --enable-ofi-manual-progress
 $ make
 $ make install
 ```                                                                                                                                                                                                   
